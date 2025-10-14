@@ -1,0 +1,5 @@
+/* Friendly Theme - Complete Override */
+/* Import all friendly theme parts */
+
+@import 'theme-variables.css';
+@import 'theme-components.css';

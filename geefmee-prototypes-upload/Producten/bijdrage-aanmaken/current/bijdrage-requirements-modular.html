@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nieuw Artikel Aanmaken - GeefMee</title>
+
+    <!-- Modular CSS Structure -->
+    <link rel="stylesheet" href="../../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../../shared/styles/base/components.css">
+    <link rel="stylesheet" href="../../../shared/styles/components/type-bijdrage.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Nieuw product aanmaken</h1>
+            <p>Vul alle gegevens in voor je nieuwe product</p>
+
+            <!-- Wizard Steps -->
+            <div class="wizard-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Omschrijving</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Financiën</span>
+                </div>
+            </div>
+        </header>
+
+        <form class="bijdrage-form" id="bijdrage-form">
+
+            <!-- Step 1: Omschrijving -->
+            <div class="step-content active" data-step="1">
+                <section class="form-section">
+                    <h2>Omschrijving</h2>
+
+                <!-- Type Product Radio Cards - EERSTE VELD -->
+                <div class="form-group type-bijdrage-container">
+                    <label class="type-bijdrage-label">Type product *</label>
+                    <div class="radio-cards-group">
+                        <!-- Reguliere Bijdrage -->
+                        <div class="radio-card selected" data-type="regulier">
+                            <input type="radio" name="type-bijdrage" id="type-regulier" value="regulier" checked>
+                            <div class="radio-card-content">
+                                <div class="radio-card-header">
+                                    <span class="radio-card-icon">📚</span>
+                                    <span class="radio-card-title">Bijdrage</span>
+                                </div>
+                                <p class="radio-card-description">Reguliere bijdrage</p>
+                            </div>
+                        </div>
+
+                        <!-- Keuze-bijdrage -->
+                        <div class="radio-card" data-type="keuzeartikel">
+                            <input type="radio" name="type-bijdrage" id="type-keuzeartikel" value="keuzeartikel">
+                            <div class="radio-card-content">
+                                <div class="radio-card-header">
+                                    <span class="radio-card-icon">🔖</span>
+                                    <span class="radio-card-title">Keuze-bijdrage</span>
+                                </div>
+                                <p class="radio-card-description">Meerdere opties mogelijk</p>
+                            </div>
+                        </div>
+
+                        <!-- Borg -->
+                        <div class="radio-card" data-type="borg">
+                            <input type="radio" name="type-bijdrage" id="type-borg" value="borg">
+                            <div class="radio-card-content">
+                                <div class="radio-card-header">
+                                    <span class="radio-card-icon">🔐</span>
+                                    <span class="radio-card-title">Borg</span>
+                                </div>
+                                <p class="radio-card-description">Waarborg, wordt terugbetaald</p>
+                            </div>
+                        </div>
+
+                        <!-- Externe Financiering -->
+                        <div class="radio-card" data-type="extern">
+                            <input type="radio" name="type-bijdrage" id="type-extern" value="extern">
+                            <div class="radio-card-content">
+                                <div class="radio-card-header">
+                                    <span class="radio-card-icon">🎁</span>
+                                    <span class="radio-card-title">Externe Financiering</span>
+                                </div>
+                                <p class="radio-card-description">Bedrijfssponsor of stichting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Naam en Beschrijving - NA Type Product, VOOR conditional fields -->
+                <div class="form-group">
+                    <label for="naam-bijdrage" id="label-naam-bijdrage">Naam bijdrage</label>
+                    <input type="text" id="naam-bijdrage" name="naam-bijdrage"
+                           placeholder="Bijv. Schoolweek Londen 2025">
+                    <small class="field-hint">Naam van de bijdrage, zichtbaar voor ouders</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionele-beschrijving">Additionele beschrijving</label>
+                    <textarea id="additionele-beschrijving" name="additionele-beschrijving"
+                              rows="3" placeholder="Uitgebreide beschrijving..."></textarea>
+                    <small class="field-hint">Verschijnt in het ouderportaal en tijdens het afrekenen</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="schooljaar">Schooljaar</label>
+                        <select id="schooljaar" name="schooljaar">
+                            <option value="">Selecteer schooljaar</option>
+                            <option value="2024-2025">2024-2025</option>
+                            <option value="2025-2026">2025-2026</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activiteitsdatum">Activiteitsdatum</label>
+                        <input type="date" id="activiteitsdatum" name="activiteitsdatum">
+                        <small class="field-hint">Datum wanneer activiteit plaatsvindt</small>
+                    </div>
+                </div>
+
+                <!-- Type-Specific Conditional Fields - NA algemene velden -->
+                <div id="conditional-fields-container">
+                    <!-- Conditional Fields: Keuzeartikel -->
+                    <div class="conditional-fields hidden" id="fields-keuzeartikel">
+                        <h3 class="subsection-title">Keuzeactiviteit Details</h3>
+
+                        <div class="info-banner keuzeartikel">
+                            <span class="info-banner-icon">ℹ️</span>
+                            <div class="info-banner-content">
+                                <strong>Let op:</strong> Ouders maken een verplichte keuze uit meerdere opties
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="keuze-artikel-groepering">Groepering *</label>
+                            <select id="keuze-artikel-groepering" name="keuze-artikel-groepering" required>
+                                <option value="">Selecteer groepering...</option>
+                                <option value="havo-4-schoolweek">HAVO 4 - Schoolweek</option>
+                                <option value="vwo-5-schoolweek">VWO 5 - Schoolweek</option>
+                                <option value="vmbo-3-excursie">VMBO 3 - Excursie</option>
+                                <option value="custom">+ Nieuw groepering maken...</option>
+                            </select>
+                            <small class="field-hint">Groepeer meerdere keuzes samen (bijv. verschillende bestemmingen)</small>
+                        </div>
+
+                        <div class="form-group hidden" id="groepering-beschrijving-container">
+                            <label for="groepering-beschrijving">Groepering beschrijving (optioneel)</label>
+                            <textarea id="groepering-beschrijving" name="groepering-beschrijving"
+                                      rows="3" placeholder="Bijv. Er zijn 3 bestemmingen beschikbaar. Ouders kiezen 1 optie voor hun kind."></textarea>
+                            <small class="field-hint">Leg uit hoeveel opties er zijn en dat er een keuze gemaakt moet worden</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="beschikbaar-tot">Beschikbaar tot (optioneel)</label>
+                            <input type="date" id="beschikbaar-tot" name="beschikbaar-tot">
+                            <small class="field-hint">Datum tot wanneer aanmelding mogelijk is</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="max-aantal">Max aantal plaatsen (optioneel)</label>
+                            <input type="number" id="max-aantal" name="max-aantal" min="1" placeholder="Bijv. 30">
+                            <small class="field-hint">Maximaal aantal leerlingen dat zich kan aanmelden</small>
+                        </div>
+                    </div>
+
+                    <!-- Conditional Fields: Borg -->
+                    <div class="conditional-fields hidden" id="fields-borg">
+                        <h3 class="subsection-title">Borg Details</h3>
+
+                        <div class="info-banner borg">
+                            <span class="info-banner-icon">⚠️</span>
+                            <div class="info-banner-content">
+                                <strong>Let op:</strong> Borgen kunnen niet in termijnen worden betaald en worden terugbetaald na inlevering.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="retour-datum">Retour datum *</label>
+                            <input type="date" id="retour-datum" name="retour-datum" required>
+                            <small class="field-hint">Verwachte datum van terugbetaling</small>
+                            <span class="error-message" id="error-retour-datum">Retour datum is verplicht voor borgen</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="inspectie-vereist" name="inspectie-vereist">
+                                <span>Inspectie vereist bij inlevering</span>
+                            </label>
+                            <small class="field-hint">Artikel wordt gecontroleerd op schade bij retourneren</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="schade-gevolgen">Gevolgen van schade (optioneel)</label>
+                            <textarea id="schade-gevolgen" name="schade-gevolgen"
+                                      rows="3" placeholder="Bijv. Bij schade wordt €50 in mindering gebracht op de terugbetaling"></textarea>
+                            <small class="field-hint">Leg uit wat de consequenties zijn als het artikel beschadigd is</small>
+                        </div>
+                    </div>
+
+                    <!-- Conditional Fields: Externe Financiering -->
+                    <div class="conditional-fields hidden" id="fields-extern">
+                        <h3 class="subsection-title">Externe Financiering Details</h3>
+
+                        <div class="info-banner extern">
+                            <span class="info-banner-icon">💡</span>
+                            <div class="info-banner-content">
+                                <strong>Let op:</strong> Genereert geen betaallink voor ouders. Sponsor/stichting details worden later toegevoegd.
+                            </div>
+                        </div>
+
+                        <!-- Geen extra velden in Stap 1 voor Externe Financiering -->
+                        <!-- Sponsor/stichting informatie wordt toegevoegd bij Bijdrage Activeren -->
+                    </div>
+                </div>
+
+                <!-- Extra Artikel Forms Container -->
+                <div class="extra-bijdrage-forms" id="extra-bijdrage-forms">
+                    <!-- Dynamic forms will be added here -->
+                </div>
+                </section>
+            </div>
+
+            <!-- Step 2: Keuze-artikel Opties & Prijzen -->
+            <div class="step-content" data-step="2">
+                <section class="form-section">
+                    <h2 id="step2-title">Financiën</h2>
+                    <div class="keuze-artikel-header" id="keuze-artikel-header" style="display: none;">
+                        <div class="selected-artikel-info">
+                            <h3 id="selected-artikel-name">Keuze-artikel: HAVO 4 - Schoolweek</h3>
+                            <p>Stel de beschikbare opties en prijzen in voor dit keuze-artikel</p>
+                        </div>
+                    </div>
+
+                <!-- Keuze-artikel Selectie voor Prijsstelling -->
+                <div class="form-group" id="keuze-artikel-pricing" style="display: none;">
+                    <!-- Uniforme Prijsstelling -->
+                    <div class="uniform-pricing-section">
+                        <label class="section-label">Uniforme prijsstelling</label>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="use-uniform-pricing">
+                            <span>Dezelfde prijs voor alle opties</span>
+                        </label>
+
+                        <div class="uniform-price-controls" id="uniform-price-controls" style="display: none;">
+                            <div class="uniform-price-group">
+                                <label>Bedrag voor alle opties</label>
+                                <div class="currency-input">
+                                    <span class="currency-symbol">€</span>
+                                    <input type="number" id="uniform-price" min="0" step="0.01" placeholder="0,00">
+                                </div>
+                            </div>
+
+                            <div class="uniform-options">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="uniform-flexible">
+                                    <span>Flexibel bedrag voor alle opties</span>
+                                </label>
+
+                                <div class="uniform-flexible-amount" id="uniform-flexible-amount" style="display: none;">
+                                    <div class="flexible-price-group">
+                                        <label>Minimum bedrag</label>
+                                        <div class="currency-input">
+                                            <span class="currency-symbol">€</span>
+                                            <input type="number" id="uniform-minimum-price" min="0" step="0.01" placeholder="0,00">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="uniform-installments">
+                                    <span>Betalen in termijnen voor alle opties</span>
+                                </label>
+
+                                <div class="uniform-installment-options" id="uniform-installment-options" style="display: none;">
+                                    <label>Aantal termijnen</label>
+                                    <select id="uniform-installment-count">
+                                        <option value="2">2 termijnen</option>
+                                        <option value="3">3 termijnen</option>
+                                        <option value="4">4 termijnen</option>
+                                        <option value="5">5 termijnen</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individuele Opties -->
+                    <div class="individual-options-section" id="individual-options-section">
+                        <label class="section-label">Individuele opties</label>
+                        <small class="field-hint">Selecteer welke opties beschikbaar zijn en stel indien nodig individuele prijzen in</small>
+
+                        <!-- Selecteer Allemaal Checkbox -->
+                        <div class="select-all-section">
+                            <label class="checkbox-label master-select">
+                                <input type="checkbox" id="select-all-pricing-options">
+                                <span>Selecteer allemaal</span>
+                            </label>
+                        </div>
+
+                        <!-- Dynamic Options Container -->
+                        <div class="dynamic-options-container" id="dynamic-options-container">
+                            <!-- Options will be populated dynamically based on selected keuze-artikel -->
+                        </div>
+                    </div>
+
+                    <div class="keuze-pricing-container" style="display: none;">
+                        <div class="keuze-pricing-category">
+                            <h4>Schoolweek HAVO 4</h4>
+                            <div class="keuze-pricing-items">
+                                <label class="pricing-option">
+                                    <div class="option-header">
+                                        <input type="checkbox" name="pricing-items" value="havo-4-rome" data-parent="havo-4-schoolweek">
+                                        <span class="option-name">Schoolweek HAVO 4 - Rome</span>
+                                    </div>
+                                    <div class="option-pricing" style="display: none;">
+                                        <div class="pricing-controls">
+                                            <div class="price-input-group">
+                                                <label>Bedrag</label>
+                                                <div class="currency-input">
+                                                    <span class="currency-symbol">€</span>
+                                                    <input type="number" name="price-havo-4-rome" min="0" step="0.01" placeholder="0,00">
+                                                </div>
+                                            </div>
+
+                                            <div class="pricing-options">
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="flexible-havo-4-rome">
+                                                    <span>Flexibel bedrag</span>
+                                                </label>
+
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="installments-havo-4-rome">
+                                                    <span>Betalen in termijnen</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="installment-options" style="display: none;">
+                                                <label>Aantal termijnen</label>
+                                                <select name="installment-count-havo-4-rome">
+                                                    <option value="2">2 termijnen</option>
+                                                    <option value="3">3 termijnen</option>
+                                                    <option value="4">4 termijnen</option>
+                                                    <option value="5">5 termijnen</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="pricing-option">
+                                    <div class="option-header">
+                                        <input type="checkbox" name="pricing-items" value="havo-4-berlijn" data-parent="havo-4-schoolweek">
+                                        <span class="option-name">Schoolweek HAVO 4 - Berlijn</span>
+                                    </div>
+                                    <div class="option-pricing" style="display: none;">
+                                        <div class="pricing-controls">
+                                            <div class="price-input-group">
+                                                <label>Bedrag</label>
+                                                <div class="currency-input">
+                                                    <span class="currency-symbol">€</span>
+                                                    <input type="number" name="price-havo-4-berlijn" min="0" step="0.01" placeholder="0,00">
+                                                </div>
+                                            </div>
+
+                                            <div class="pricing-options">
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="flexible-havo-4-berlijn">
+                                                    <span>Flexibel bedrag</span>
+                                                </label>
+
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="installments-havo-4-berlijn">
+                                                    <span>Betalen in termijnen</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="installment-options" style="display: none;">
+                                                <label>Aantal termijnen</label>
+                                                <select name="installment-count-havo-4-berlijn">
+                                                    <option value="2">2 termijnen</option>
+                                                    <option value="3">3 termijnen</option>
+                                                    <option value="4">4 termijnen</option>
+                                                    <option value="5">5 termijnen</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="pricing-option">
+                                    <div class="option-header">
+                                        <input type="checkbox" name="pricing-items" value="havo-4-parijs" data-parent="havo-4-schoolweek">
+                                        <span class="option-name">Schoolweek HAVO 4 - Parijs</span>
+                                    </div>
+                                    <div class="option-pricing" style="display: none;">
+                                        <div class="pricing-controls">
+                                            <div class="price-input-group">
+                                                <label>Bedrag</label>
+                                                <div class="currency-input">
+                                                    <span class="currency-symbol">€</span>
+                                                    <input type="number" name="price-havo-4-parijs" min="0" step="0.01" placeholder="0,00">
+                                                </div>
+                                            </div>
+
+                                            <div class="pricing-options">
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="flexible-havo-4-parijs">
+                                                    <span>Flexibel bedrag</span>
+                                                </label>
+
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="installments-havo-4-parijs">
+                                                    <span>Betalen in termijnen</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="installment-options" style="display: none;">
+                                                <label>Aantal termijnen</label>
+                                                <select name="installment-count-havo-4-parijs">
+                                                    <option value="2">2 termijnen</option>
+                                                    <option value="3">3 termijnen</option>
+                                                    <option value="4">4 termijnen</option>
+                                                    <option value="5">5 termijnen</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="keuze-pricing-category">
+                            <h4>Schoolweek VWO 5</h4>
+                            <div class="keuze-pricing-items">
+                                <label class="pricing-option">
+                                    <div class="option-header">
+                                        <input type="checkbox" name="pricing-items" value="vwo-5-barcelona" data-parent="vwo-5-schoolweek">
+                                        <span class="option-name">Schoolweek VWO 5 - Barcelona</span>
+                                    </div>
+                                    <div class="option-pricing" style="display: none;">
+                                        <div class="pricing-controls">
+                                            <div class="price-input-group">
+                                                <label>Bedrag</label>
+                                                <div class="currency-input">
+                                                    <span class="currency-symbol">€</span>
+                                                    <input type="number" name="price-vwo-5-barcelona" min="0" step="0.01" placeholder="0,00">
+                                                </div>
+                                            </div>
+
+                                            <div class="pricing-options">
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="flexible-vwo-5-barcelona">
+                                                    <span>Flexibel bedrag</span>
+                                                </label>
+
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="installments-vwo-5-barcelona">
+                                                    <span>Betalen in termijnen</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="installment-options" style="display: none;">
+                                                <label>Aantal termijnen</label>
+                                                <select name="installment-count-vwo-5-barcelona">
+                                                    <option value="2">2 termijnen</option>
+                                                    <option value="3">3 termijnen</option>
+                                                    <option value="4">4 termijnen</option>
+                                                    <option value="5">5 termijnen</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="pricing-option">
+                                    <div class="option-header">
+                                        <input type="checkbox" name="pricing-items" value="vwo-5-londen" data-parent="vwo-5-schoolweek">
+                                        <span class="option-name">Schoolweek VWO 5 - Londen</span>
+                                    </div>
+                                    <div class="option-pricing" style="display: none;">
+                                        <div class="pricing-controls">
+                                            <div class="price-input-group">
+                                                <label>Bedrag</label>
+                                                <div class="currency-input">
+                                                    <span class="currency-symbol">€</span>
+                                                    <input type="number" name="price-vwo-5-londen" min="0" step="0.01" placeholder="0,00">
+                                                </div>
+                                            </div>
+
+                                            <div class="pricing-options">
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="flexible-vwo-5-londen">
+                                                    <span>Flexibel bedrag</span>
+                                                </label>
+
+                                                <label class="checkbox-option">
+                                                    <input type="checkbox" name="installments-vwo-5-londen">
+                                                    <span>Betalen in termijnen</span>
+                                                </label>
+                                            </div>
+
+                                            <div class="installment-options" style="display: none;">
+                                                <label>Aantal termijnen</label>
+                                                <select name="installment-count-vwo-5-londen">
+                                                    <option value="2">2 termijnen</option>
+                                                    <option value="3">3 termijnen</option>
+                                                    <option value="4">4 termijnen</option>
+                                                    <option value="5">5 termijnen</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bulk-actions">
+                            <button type="button" class="btn-bulk-select" id="select-all-options">Alle opties selecteren</button>
+                            <button type="button" class="btn-bulk-price" id="bulk-price-all">Dezelfde prijs voor alle</button>
+                        </div>
+
+                        <!-- Bulk Price Modal -->
+                        <div class="bulk-price-modal" id="bulk-price-modal" style="display: none;">
+                            <div class="modal-content">
+                                <h4>Prijs instellen voor alle geselecteerde opties</h4>
+                                <div class="currency-input">
+                                    <span class="currency-symbol">€</span>
+                                    <input type="number" id="bulk-price-input" min="0" step="0.01" placeholder="0,00">
+                                </div>
+                                <div class="modal-actions">
+                                    <button type="button" class="btn-secondary" id="cancel-bulk-price">Annuleren</button>
+                                    <button type="button" class="btn-primary" id="apply-bulk-price">Toepassen</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Bijdrage Financiën (fallback) -->
+                <div class="form-group" id="standard-pricing">
+                    <label for="bijdrage-bedrag" id="label-bedrag">Bedrag</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">€</span>
+                        <input type="number" id="bijdrage-bedrag" name="bijdrage-bedrag"
+                               min="0" step="0.01" placeholder="0,00">
+                    </div>
+                </div>
+
+                <!-- Standard Flexible & Installment Options (hidden when keuze-artikel is active) -->
+                <div id="standard-flexible-installment-options">
+                    <div class="form-group">
+                        <label class="checkbox-label" id="flexibel-label">
+                            <input type="checkbox" id="flexibele-bijdrage" name="flexibele-bijdrage">
+                            <span>Flexibel bedrag</span>
+                        </label>
+                        <small class="field-hint">Ouder kan hoogte bedrag aanpassen</small>
+
+                        <div class="flexibele-opties" id="flexibele-opties" style="display: none; margin-top: var(--space-4);">
+                            <div class="form-group">
+                                <label for="minimum-bedrag">Minimum bedrag</label>
+                                <div class="currency-input">
+                                    <span class="currency-symbol">€</span>
+                                    <input type="number" id="minimum-bedrag" name="minimum-bedrag"
+                                           min="0" step="0.01" placeholder="0,00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Betalen in termijnen -->
+                    <div class="form-group">
+                        <label class="checkbox-label" id="termijnen-label">
+                            <input type="checkbox" id="betalen-termijnen" name="betalen-termijnen">
+                            <span>Betalen in termijnen mogelijk?</span>
+                        </label>
+
+                        <div class="termijnen-opties" id="termijnen-opties" style="display: none; margin-top: var(--space-4);">
+                            <div class="form-group">
+                                <label for="aantal-termijnen">Aantal termijnen</label>
+                                <select id="aantal-termijnen" name="aantal-termijnen">
+                                    <option value="2">2 termijnen</option>
+                                    <option value="3">3 termijnen</option>
+                                    <option value="4">4 termijnen</option>
+                                    <option value="5">5 termijnen</option>
+                                    <option value="6">6 termijnen</option>
+                                    <option value="7">7 termijnen</option>
+                                    <option value="8">8 termijnen</option>
+                                    <option value="9">9 termijnen</option>
+                                    <option value="10">10 termijnen</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Administratief -->
+                <div class="subsection">
+                    <h3>Administratief</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rekening">Rekening</label>
+                            <select id="rekening" name="rekening">
+                                <option value="">Selecteer rekening</option>
+                                <option value="hoofdrekening">Hoofdrekening school</option>
+                                <option value="activiteiten">Activiteiten rekening</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kostenplaats">Kostenplaats</label>
+                            <input type="text" id="kostenplaats" name="kostenplaats"
+                                   placeholder="Bijv. Vestiging Utrecht">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kostendrager">Kostendrager</label>
+                            <input type="text" id="kostendrager" name="kostendrager"
+                                   placeholder="Bijv. EXCUR2024">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metadata Section -->
+                <div class="subsection">
+                    <h3>Metadata – voor administratie en controllers</h3>
+                    <p class="section-description">
+                        Metadata is extra informatie die je kunt koppelen aan een product.
+                        Ouders zien dit niet, maar het helpt de administratie bij een goede
+                        verwerking en rapportage in de boekhouding.
+                    </p>
+
+                    <div class="metadata-container" id="metadata-container">
+                        <div class="metadata-item">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="metadata-kenmerk-1">Kenmerk</label>
+                                    <input type="text" id="metadata-kenmerk-1" name="metadata-kenmerk[]"
+                                           placeholder="Bijv. Locatie">
+                                </div>
+                                <div class="form-group">
+                                    <label for="metadata-beschrijving-1">Beschrijving</label>
+                                    <input type="text" id="metadata-beschrijving-1" name="metadata-beschrijving[]"
+                                           placeholder="Bijv. Londen, UK">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-add-metadata" id="add-metadata">+ Voeg Toe</button>
+                </div>
+                </section>
+            </div>
+
+            <!-- Navigation Between Steps -->
+            <div class="step-navigation">
+                <div class="nav-left">
+                    <button type="button" class="btn-secondary" id="btn-annuleren">Annuleren</button>
+                    <button type="button" class="btn-secondary" id="prev-step" style="display: none;">← Vorige</button>
+                </div>
+                <div class="step-info">
+                    <span id="current-step-text">Stap 1 van 2</span>
+                </div>
+                <div class="nav-right">
+                    <button type="button" class="btn-primary" id="next-step">Volgende →</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success Modal (hidden by default) -->
+        <div class="modal-overlay" id="success-modal" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>✅ Artikel succesvol aangemaakt!</h3>
+                </div>
+                <div class="modal-body">
+                    <p>Je artikel is opgeslagen en klaar voor gebruik.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modal-annuleren">Sluiten</button>
+                    <button type="button" class="btn-primary" id="modal-opslaan">Naar overzicht</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Type Bijdrage Logic MOET EERST laden -->
+    <script src="type-bijdrage-logic.js"></script>
+
+    <!-- Original JavaScript functionality -->
+    <script src="bijdrage-requirements-script.js"></script>
+
+    <!-- Standalone Theme Loader -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+            const themes = {
+                'base': '',
+                'friendly': '../../../shared/styles/themes/friendly/theme.css',
+                'corporate': '../../../shared/styles/themes/corporate/theme.css'
+            };
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+        })();
+    </script>
+</body>
+</html>

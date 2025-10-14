@@ -1,0 +1,83 @@
+/* Drilldown Row Expansion */
+.contribution-row {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.contribution-row:hover {
+    background: var(--gray-50);
+}
+
+.contribution-row.expanded {
+    background: var(--primary-50);
+}
+
+.drilldown-row {
+    display: none;
+}
+
+.drilldown-row.visible {
+    display: table-row;
+}
+
+.drilldown-content {
+    padding: var(--space-6);
+    background: var(--gray-50);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Sub-table Styling */
+.sub-table {
+    width: 100%;
+    margin: var(--space-4) 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.sub-table th,
+.sub-table td {
+    padding: var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sub-table thead {
+    background: var(--gray-100);
+}
+
+.sub-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Refund Row Styling */
+.refund-row {
+    background: #FEF2F2;
+}
+
+.refund-row .amount-value {
+    color: var(--error-color);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Totaal Summary */
+.totaal-summary {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    background: white;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+}
+
+/* Expand/Collapse Icon */
+.expand-icon {
+    display: inline-block;
+    margin-left: var(--space-2);
+    transition: transform 0.2s;
+}
+
+.contribution-row.expanded .expand-icon {
+    transform: rotate(180deg);
+}

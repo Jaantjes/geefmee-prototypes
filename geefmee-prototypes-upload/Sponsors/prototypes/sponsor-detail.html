@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsor Detail - GeefMee</title>
+
+    <!-- Shared Base CSS (VERPLICHT) -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-Specific Components (optioneel) -->
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/theme-switcher.css">
+    <link rel="stylesheet" href="../../shared/styles/components/type-bijdrage.css">
+
+    <!-- Feature-specific CSS (jouw custom CSS) -->
+    <link rel="stylesheet" href="sponsor-detail.css">
+
+    <!-- Theme CSS (dynamisch geladen) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Compact Theme Switcher -->
+    <div class="theme-switcher-compact">
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select" class="theme-dropdown">
+            <option value="base">Neutral (Base)</option>
+            <option value="friendly">Friendly</option>
+            <option value="corporate">Corporate</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <!-- Back Navigation -->
+        <div class="back-navigation">
+            <a href="sponsor-overzicht.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Terug naar overzicht
+            </a>
+        </div>
+
+        <!-- Sponsor Header -->
+        <div class="sponsor-header" id="sponsor-header">
+            <div class="sponsor-header-content">
+                <div class="sponsor-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 10V15M20 25V30M10 20H15M25 20H30M28.284 28.284L24.95 24.95M24.95 15.05L28.284 11.716M11.716 28.284L15.05 24.95M15.05 15.05L11.716 11.716" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="sponsor-info">
+                    <h1 id="sponsor-naam">Laden...</h1>
+                    <div class="sponsor-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Contactpersoon:</span>
+                            <span id="sponsor-contactpersoon">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">E-mail:</span>
+                            <span id="sponsor-email">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Type:</span>
+                            <span class="type-badge" id="sponsor-type">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Externe Financier
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sponsor-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Totaal bijdragen</div>
+                        <div class="summary-value" id="totaal-bedrag">€ 0,00</div>
+                        <div class="summary-sub" id="aantal-bijdragen">0 bijdragen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Filters -->
+        <div class="filter-section">
+            <div class="status-filters">
+                <button class="filter-chip active" data-status="alle" id="filter-alle">
+                    <span>Alle</span>
+                    <span class="filter-count" id="count-alle">0</span>
+                </button>
+                <button class="filter-chip" data-status="concept" id="filter-concept">
+                    <span>Concept</span>
+                    <span class="filter-count" id="count-concept">0</span>
+                </button>
+                <button class="filter-chip" data-status="verzendklaar" id="filter-verzendklaar">
+                    <span>Verzendklaar</span>
+                    <span class="filter-count" id="count-verzendklaar">0</span>
+                </button>
+                <button class="filter-chip" data-status="actief" id="filter-actief">
+                    <span>Actief</span>
+                    <span class="filter-count" id="count-actief">0</span>
+                </button>
+                <button class="filter-chip" data-status="gearchiveerd" id="filter-gearchiveerd">
+                    <span>Gearchiveerd</span>
+                    <span class="filter-count" id="count-gearchiveerd">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bijdragen Section -->
+        <div class="content-section">
+            <div class="section-header">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Bijdragen Overzicht
+                </h2>
+            </div>
+
+            <!-- Bijdragen Table -->
+            <div class="table-container" id="bijdragen-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th style="width: 120px;">Status</th>
+                            <th style="text-align: right;">Bedrag</th>
+                            <th>Verzenddatum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bijdragen-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State voor Bijdragen -->
+            <div class="empty-state-inline" id="bijdragen-empty-state" style="display: none;">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 12H8C6.89543 12 6 12.8954 6 14V38C6 39.1046 6.89543 40 8 40H40C41.1046 40 42 39.1046 42 38V14C42 12.8954 41.1046 12 40 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M32 40V10C32 9.46957 31.7893 8.96086 31.4142 8.58579C31.0391 8.21071 30.5304 8 30 8H18C17.4696 8 16.9609 8.21071 16.5858 8.58579C16.2107 8.96086 16 9.46957 16 10V40" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="empty-state-title">Nog geen bijdragen gekoppeld</p>
+                <p class="empty-state-text">Koppel een bijdrage via Product Activeren.</p>
+            </div>
+        </div>
+
+        <!-- Notities Section -->
+        <div class="content-section">
+            <div class="section-header">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 9H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 21V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Notities
+                </h2>
+                <button class="btn-secondary" id="btn-nieuwe-notitie" onclick="toggleNoteForm()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3.33337V12.6667M3.33333 8H12.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Nieuwe Notitie
+                </button>
+            </div>
+
+            <!-- Notitie Form (hidden by default) -->
+            <div class="notitie-form" id="notitie-form" style="display: none;">
+                <div class="form-group">
+                    <label for="notitie-tekst">Notitie</label>
+                    <textarea id="notitie-tekst" placeholder="Voeg een notitie toe over deze sponsor..." maxlength="500" rows="3"></textarea>
+                    <div class="field-hint">
+                        <span id="char-count">0</span> / 500 karakters
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary" onclick="cancelNote()">Annuleren</button>
+                    <button class="btn-primary" onclick="saveNote()">Opslaan</button>
+                </div>
+            </div>
+
+            <!-- Notities Table -->
+            <div class="table-container" id="notities-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 140px;">Datum</th>
+                            <th>Opmerking</th>
+                            <th style="width: 150px;">Gebruiker</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notities-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State voor Notities -->
+            <div class="empty-state-inline" id="notities-empty-state" style="display: none;">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M38 6H10C8.89543 6 8 6.89543 8 8V40C8 41.1046 8.89543 42 10 42H38C39.1046 42 40 41.1046 40 40V8C40 6.89543 39.1046 6 38 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 18H40" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 42V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="empty-state-title">Nog geen notities</p>
+                <p class="empty-state-text">Voeg een notitie toe om belangrijke informatie over deze sponsor bij te houden.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Functionality -->
+    <script src="sponsor-detail.js"></script>
+
+    <!-- Theme switcher for modular system -->
+    <script>
+        // Modular theme switcher
+        class ModularThemeSwitcher {
+            constructor() {
+                this.currentTheme = 'base';
+                this.themeLink = null;
+                this.themes = {
+                    'base': {
+                        name: 'Neutral (Base)',
+                        path: '',
+                        description: 'Clean, functional baseline'
+                    },
+                    'friendly': {
+                        name: 'Friendly',
+                        path: '../../shared/styles/themes/friendly/theme.css',
+                        description: 'Warm & approachable'
+                    },
+                    'corporate': {
+                        name: 'Corporate',
+                        path: '../../shared/styles/themes/corporate/theme.css',
+                        description: 'Professional & trustworthy'
+                    }
+                };
+                this.init();
+            }
+
+            init() {
+                this.createThemeLink();
+                this.createSwitcherUI();
+                this.loadSavedTheme();
+            }
+
+            createThemeLink() {
+                this.themeLink = document.getElementById('theme-css');
+                if (!this.themeLink) {
+                    this.themeLink = document.createElement('link');
+                    this.themeLink.id = 'theme-css';
+                    this.themeLink.rel = 'stylesheet';
+                    document.head.appendChild(this.themeLink);
+                }
+            }
+
+            createSwitcherUI() {
+                const select = document.getElementById('theme-select');
+                if (select) {
+                    select.addEventListener('change', (e) => this.switchTheme(e.target.value));
+                }
+            }
+
+            switchTheme(themeKey) {
+                this.currentTheme = themeKey;
+                const theme = this.themes[themeKey];
+
+                if (theme.path) {
+                    this.themeLink.href = theme.path;
+                } else {
+                    this.themeLink.href = '';
+                }
+
+                localStorage.setItem('geefmee-modular-theme', themeKey);
+                console.log(`Theme: ${theme.name}`);
+            }
+
+            loadSavedTheme() {
+                const savedTheme = localStorage.getItem('geefmee-modular-theme');
+                if (savedTheme && this.themes[savedTheme]) {
+                    this.switchTheme(savedTheme);
+
+                    setTimeout(() => {
+                        const select = document.getElementById('theme-select');
+                        if (select) select.value = savedTheme;
+                    }, 100);
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.themeSwitcher = new ModularThemeSwitcher();
+        });
+    </script>
+</body>
+</html>

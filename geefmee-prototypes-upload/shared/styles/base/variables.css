@@ -1,0 +1,108 @@
+/* GeefMee Base Variables */
+/* Foundation variables for all themes */
+
+:root {
+  /* Color Palette - Base neutral values */
+  --primary-color: #0066CC;
+  --primary-hover: #0052A3;
+  --secondary-color: #6B7280;
+  --success-color: #059669;
+  --warning-color: #D97706;
+  --error-color: #DC2626;
+
+  /* Accent Colors for Type Bijdrage */
+  --accent-orange: #ff8c00;
+  --accent-green: #00a86b;
+  --accent-purple: #8b5cf6;
+
+  /* Status Colors - Contribution Workflow */
+  --status-concept-bg: #FEF3C7;
+  --status-concept-text: #92400E;
+  --status-ready-bg: #FED7AA;
+  --status-ready-text: #C2410C;
+  --status-active-bg: #D1FAE5;
+  --status-active-text: #065F46;
+  --status-archived-bg: var(--gray-200);
+  --status-archived-text: var(--gray-700);
+
+  /* Payment Status Colors */
+  --status-betaald-bg: #D1FAE5;
+  --status-betaald-text: #166534;
+  --status-betaald-dot: #16A34A;
+  --status-onderweg-bg: #FEF3C7;
+  --status-onderweg-text: #92400E;
+  --status-onderweg-dot: #F59E0B;
+  --status-openstaand-bg: #FEE2E2;
+  --status-openstaand-text: #991B1B;
+  --status-openstaand-dot: #DC2626;
+  --status-mislukt-bg: #F3F4F6;
+  --status-mislukt-text: #4B5563;
+  --status-mislukt-dot: #6B7280;
+
+  /* Gray Scale */
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --gray-700: #374151;
+  --gray-800: #1F2937;
+  --gray-900: #111827;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing System */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Input Offsets */
+  --input-icon-offset: 2.75rem;
+
+  /* Border & Radius */
+  --border-radius: 0.5rem;
+  --border-radius-sm: 0.25rem;
+  --border-radius-lg: 0.75rem;
+  --border-radius-xl: 1rem;
+  --border-color: var(--gray-300);
+  --border-width: 1px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Transitions */
+  --transition: all 0.2s ease-in-out;
+  --transition-fast: all 0.15s ease-in-out;
+  --transition-slow: all 0.3s ease-in-out;
+
+  /* Z-index layers */
+  --z-dropdown: 1000;
+  --z-modal: 1050;
+  --z-tooltip: 1100;
+}

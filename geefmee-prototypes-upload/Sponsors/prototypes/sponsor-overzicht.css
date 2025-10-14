@@ -1,0 +1,211 @@
+/* Sponsor Overzicht - Feature-specific CSS */
+/* Minimale custom styling - alles hergebruikt uit shared components */
+
+/* ============================================================================
+   CUSTOM RULES - SPONSOR SPECIFIC
+   ============================================================================ */
+
+/* Custom action button voor "Bekijk Details" link in tabel */
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.action-btn.view {
+    color: var(--primary-color);
+}
+
+.action-btn.view:hover {
+    background: var(--primary-50, #f0f4ff);
+}
+
+/* Additional Filters Layout - 2 column grid for search + datum */
+.additional-filters {
+    display: grid;
+    grid-template-columns: 40% 45% 15%;
+    gap: 0;
+    align-items: center;
+}
+
+/* Status badges voor sponsor status kolom */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+.status-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* Actief - Groen */
+.status-actief {
+    background: var(--success-bg, #d1fae5);
+    color: var(--success-text, #065f46);
+}
+
+.status-actief .status-dot {
+    background: var(--success-color, #10b981);
+}
+
+/* Inactief - Donkergrijs */
+.status-inactief {
+    background: var(--gray-200, #e5e7eb);
+    color: var(--gray-600, #4b5563);
+}
+
+.status-inactief .status-dot {
+    background: var(--gray-400, #9ca3af);
+}
+
+/* Lead - Lichtblauw */
+.status-lead {
+    background: var(--primary-50, #eff6ff);
+    color: var(--primary-700, #1d4ed8);
+}
+
+.status-lead .status-dot {
+    background: var(--primary-500, #3b82f6);
+}
+
+/* ============================================================================
+   NIEUWE SPONSOR MODAL
+   ============================================================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-xl);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-large {
+    max-width: 800px;
+}
+
+.modal-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: transparent;
+    border: none;
+    font-size: var(--font-size-3xl);
+    color: var(--gray-400);
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--gray-100);
+    color: var(--gray-600);
+}
+
+.modal-body {
+    padding: var(--space-6);
+}
+
+.modal-footer {
+    padding: var(--space-6);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+/* Form Styling */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-group label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-700);
+}
+
+.form-group .required {
+    color: var(--error-color);
+}
+
+.form-group input,
+.form-group textarea {
+    padding: var(--space-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}

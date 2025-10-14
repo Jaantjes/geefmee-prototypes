@@ -1,0 +1,166 @@
+/* Bulk Actions Bar Component */
+/* Contextual floating bar that appears when items are selected */
+
+.bulk-actions-bar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--primary-color);
+  color: white;
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--space-4);
+
+  /* Hidden by default - does not take up space */
+  display: none;
+}
+
+.bulk-actions-bar.show {
+  display: block;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bulk-actions-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Selection Info */
+.bulk-selection-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bulk-selection-count {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bulk-selection-count svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Action Buttons */
+.bulk-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bulk-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: white;
+  color: var(--primary-color);
+  border: 1px solid white;
+  border-radius: var(--border-radius);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.bulk-action-btn:hover {
+  background: var(--gray-50);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.bulk-action-btn:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.bulk-action-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Destructive bulk action */
+.bulk-action-btn.destructive {
+  background: var(--error-color);
+  color: white;
+  border-color: var(--error-color);
+}
+
+.bulk-action-btn.destructive:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+}
+
+/* Close Button */
+.bulk-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.bulk-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+.bulk-close-btn:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.bulk-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bulk-actions-content {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .bulk-actions-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .bulk-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

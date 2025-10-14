@@ -1,0 +1,516 @@
+/* Feature-specific styling for Instroom-Uitstroom - Modular Version */
+/* Uses GeefMee Design System - Only unique components here */
+
+/* ========================================
+   TAB NAVIGATION - REMOVED
+   Combined view replaces tabs with filter dropdown
+   ======================================== */
+
+/* ========================================
+   FILTER SECTION
+   ======================================== */
+
+.filter-section {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.filter-row:last-child {
+  margin-bottom: 0;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+}
+
+.filter-group:first-child {
+  width: 30%;
+}
+
+/* Additional Filters Layout - search + spacer + datum */
+.additional-filters {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.additional-filters .search-box {
+  width: 30%;
+}
+
+.additional-filters .spacer {
+  flex: 1;
+}
+
+.additional-filters .date-range-filter {
+  width: 15%;
+}
+
+.filter-group label {
+  font-weight: var(--font-weight-medium);
+  color: var(--gray-700);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.filter-dropdown,
+.filter-input {
+  width: 100%;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  transition: var(--transition);
+  background: white;
+  min-height: 44px;
+}
+
+.filter-dropdown:focus,
+.filter-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+/* Multi-select styling */
+.filter-dropdown[multiple] {
+  min-height: 44px;
+  max-height: 44px;
+  overflow-y: auto;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B7280' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+.filter-dropdown[multiple] option:checked {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* ========================================
+   COMBINED CONTENT VIEW
+   ======================================== */
+
+#content-combined {
+  display: block;
+}
+
+/* ========================================
+   STATUS BADGES (Custom for this feature)
+   ======================================== */
+
+.status-badge.te-reviewen {
+  background: var(--status-onderweg-bg);
+  color: var(--status-onderweg-text);
+}
+
+.status-badge.verwerkt {
+  background: var(--status-betaald-bg);
+  color: var(--status-betaald-text);
+}
+
+/* ========================================
+   ACTIVATIEDATUM INDICATOR WITH TOOLTIP
+   ======================================== */
+
+.activatiedatum-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  cursor: help;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.indicator-dot.groen {
+  background: var(--success-color);
+}
+
+.indicator-dot.rood {
+  background: var(--error-color);
+}
+
+/* Tooltip */
+.activatiedatum-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gray-900);
+  color: white;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  margin-bottom: var(--space-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: var(--z-tooltip);
+}
+
+.activatiedatum-indicator:hover .activatiedatum-tooltip {
+  opacity: 1;
+}
+
+/* Tooltip arrow */
+.activatiedatum-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--gray-900);
+}
+
+/* ========================================
+   MODAL SPECIFIC STYLES
+   ======================================== */
+
+.modal-large {
+  max-width: 800px;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  background: transparent;
+  border: none;
+  font-size: var(--font-size-3xl);
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+
+.modal-header {
+  position: relative;
+}
+
+.modal-footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.selected-students-info {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-base);
+  color: var(--gray-700);
+}
+
+.beschikbare-bijdragen-section h4,
+.terugbetaling-list h4 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+  margin-bottom: var(--space-4);
+}
+
+.help-text {
+  font-size: var(--font-size-sm);
+  color: var(--gray-500);
+  margin-bottom: var(--space-4);
+}
+
+/* ========================================
+   BIJDRAGEN CHECKLIST
+   ======================================== */
+
+.bijdragen-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bijdrage-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  background: white;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.bijdrage-checkbox-item:hover {
+  border-color: var(--primary-color);
+  background: var(--gray-50);
+}
+
+.bijdrage-checkbox-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.bijdrage-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bijdrage-name-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bijdrage-name-label strong {
+  color: var(--gray-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bijdrage-meta {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--gray-600);
+}
+
+.label-badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.label-badge.excursie {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.label-badge.algemene_bijdrage {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.label-badge.borg {
+  background: #E0E7FF;
+  color: #3730A3;
+}
+
+/* ========================================
+   TERUGBETALING SLIDER
+   ======================================== */
+
+.terugbetaling-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.student-terugbetaling {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: var(--space-5);
+  background: white;
+}
+
+.student-terugbetaling-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.student-terugbetaling-header h5 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.bijdragen-overzicht {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bijdrage-terugbetaling-item {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: var(--space-4);
+}
+
+.bijdrage-terugbetaling-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.bijdrage-terugbetaling-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bijdrage-bedrag {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-900);
+}
+
+.slider-container {
+  margin-top: var(--space-3);
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.slider-label strong {
+  color: var(--gray-700);
+  font-size: var(--font-size-sm);
+}
+
+.percentage-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+}
+
+.slider-input {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--gray-200);
+  outline: none;
+  -webkit-appearance: none;
+  margin-bottom: var(--space-2);
+}
+
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+  background: var(--primary-hover);
+  transform: scale(1.1);
+}
+
+.slider-input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+}
+
+.slider-input::-moz-range-thumb:hover {
+  background: var(--primary-hover);
+  transform: scale(1.1);
+}
+
+.terugbetaling-bedrag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3);
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+}
+
+.terugbetaling-bedrag span:first-child {
+  color: var(--gray-600);
+  font-size: var(--font-size-sm);
+}
+
+.terugbetaling-bedrag strong {
+  font-size: var(--font-size-xl);
+  color: var(--success-color);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .filter-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .tab-navigation {
+    flex-direction: column;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  /* Table styling moved to shared/styles/base/components.css as .data-table */
+}

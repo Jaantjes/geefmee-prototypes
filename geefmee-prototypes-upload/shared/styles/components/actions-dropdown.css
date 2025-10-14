@@ -1,0 +1,160 @@
+/* Actions Dropdown Component - Miro-Inspired Design */
+/* Clean, text-only dropdown for row actions */
+
+.actions-dropdown {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Trigger Button - Text + Chevron */
+.actions-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: white;
+  color: var(--gray-700);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 40px;
+}
+
+.actions-toggle:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.actions-toggle:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.actions-toggle[aria-expanded="true"] {
+  background: var(--gray-100);
+  border-color: var(--primary-color);
+}
+
+.actions-toggle svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.actions-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu - Miro Style */
+.actions-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 200;
+  min-width: 250px;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-1) 0;
+
+  /* Hidden by default */
+  display: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.actions-menu.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Menu Items - Text Only (Miro Pattern) */
+.actions-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: var(--font-size-base);
+  color: var(--gray-900);
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 48px; /* Senior-friendly touch target */
+}
+
+.actions-menu-item:hover {
+  background: var(--gray-50);
+}
+
+.actions-menu-item:focus {
+  background: var(--gray-100);
+  outline: none;
+}
+
+/* Item Text */
+.item-text {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Chevron for Navigation Items */
+.item-chevron {
+  color: var(--gray-400);
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.actions-menu-item:hover .item-chevron {
+  opacity: 1;
+  color: var(--gray-600);
+}
+
+/* Separator Between Groups */
+.actions-separator {
+  height: 1px;
+  background: var(--border-color);
+  margin: var(--space-1) 0;
+}
+
+/* Destructive Actions (Delete, etc) */
+.actions-menu-item.destructive {
+  color: var(--error-color);
+}
+
+.actions-menu-item.destructive:hover {
+  background: var(--error-50, #FEF2F2);
+  color: var(--error-color);
+}
+
+/* Disabled State */
+.actions-menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Keyboard Navigation Focus Ring */
+.actions-menu-item:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .actions-menu {
+    min-width: 200px;
+    max-width: 90vw;
+  }
+}

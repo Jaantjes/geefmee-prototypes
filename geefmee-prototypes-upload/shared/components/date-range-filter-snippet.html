@@ -1,0 +1,117 @@
+<!--
+    Date Range Filter - HTML Snippet
+    GeefMee Design System - Shared Component
+
+    Copy this HTML into your feature page where you want the date filter.
+    Remember to also include the CSS and JavaScript files!
+
+    CSS:  <link rel="stylesheet" href="../shared/styles/components/date-range-filter.css">
+    JS:   <script src="../shared/scripts/date-range-filter.js"></script>
+-->
+
+<!-- ========================================
+     TRIGGER BUTTON (Place in your filter row)
+     ======================================== -->
+<div class="date-range-filter">
+    <button class="date-range-trigger" id="date-range-trigger" type="button">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.66667 1.66666V4.99999M13.3333 1.66666V4.99999M2.5 8.33332H17.5M4.16667 3.33332H15.8333C16.7538 3.33332 17.5 4.07952 17.5 4.99999V16.6667C17.5 17.5871 16.7538 18.3333 15.8333 18.3333H4.16667C3.24619 18.3333 2.5 17.5871 2.5 16.6667V4.99999C2.5 4.07952 3.24619 3.33332 4.16667 3.33332Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="date-range-text">Datum</span>
+    </button>
+</div>
+
+<!-- ========================================
+     MODAL (Place before closing </body> tag)
+     ======================================== -->
+<div class="date-range-modal" id="date-range-modal">
+    <div class="date-range-content">
+        <!-- Modal Header -->
+        <div class="date-range-header">
+            <h3>Selecteer periode</h3>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="date-range-body">
+            <!-- Quick Select Buttons (Left Sidebar) -->
+            <div class="date-quick-selects">
+                <!-- Schooljaren -->
+                <div class="quick-select-section">
+                    <span class="quick-select-heading">Schooljaren</span>
+                    <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                    <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                    <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                </div>
+
+                <!-- Relatieve Perioden -->
+                <div class="quick-select-section">
+                    <span class="quick-select-heading">Relatieve perioden</span>
+                    <button class="quick-select-btn" data-range="last7">Laatste 7 dagen</button>
+                    <button class="quick-select-btn" data-range="last14">Laatste 14 dagen</button>
+                    <button class="quick-select-btn" data-range="last30">Laatste 30 dagen</button>
+                    <button class="quick-select-btn" data-range="thisMonth">Deze maand</button>
+                    <button class="quick-select-btn" data-range="lastMonth">Vorige maand</button>
+                    <button class="quick-select-btn" data-range="thisYear">Dit jaar</button>
+                    <button class="quick-select-btn" data-range="lastYear">Vorig jaar</button>
+                </div>
+            </div>
+
+            <!-- Manual Date Inputs (Right Side) -->
+            <div class="date-inputs-section">
+                <div class="date-input-group">
+                    <label for="modal-start-date">Startdatum</label>
+                    <div class="date-input-with-clear">
+                        <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                        <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Clear start date">Wissen</button>
+                    </div>
+                </div>
+                <div class="date-input-group">
+                    <label for="modal-end-date">Einddatum</label>
+                    <div class="date-input-with-clear">
+                        <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                        <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Clear end date">Wissen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Actions (Footer) -->
+        <div class="date-range-actions">
+            <button class="btn-secondary" id="clear-date-range">Alles wissen</button>
+            <div class="date-range-actions-right">
+                <button class="btn-secondary" id="cancel-date-range">Annuleren</button>
+                <button class="btn-primary" id="apply-date-range">Toepassen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================
+     JAVASCRIPT INITIALIZATION
+     ======================================== -->
+<script>
+    // Initialize date range filter
+    const dateFilter = new DateRangeFilter({
+        triggerSelector: '#date-range-trigger',
+        modalSelector: '#date-range-modal',
+        onApply: (startDate, endDate) => {
+            console.log('Date range selected:', startDate, endDate);
+
+            // TODO: Apply your filtering logic here
+            // Example:
+            // currentFilters.datumVan = startDate;
+            // currentFilters.datumTot = endDate;
+            // applyFilters();
+        },
+        defaultLabel: 'Datum' // Customize: 'Activatiedatum', 'Mutatie datum', etc.
+    });
+
+    // Optional: Get current date range
+    // const { start, end } = dateFilter.getDateRange();
+
+    // Optional: Set date range programmatically
+    // dateFilter.setDateRange('2024-09-01', '2025-08-31');
+
+    // Optional: Clear date range
+    // dateFilter.clearDateRange();
+</script>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betalingen Beheren - GeefMee</title>
+
+    <!-- Modular CSS Structure - 100% Shared Components -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-specific Components -->
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/bulk-actions-bar.css">
+    <link rel="stylesheet" href="../../shared/styles/components/date-range-filter.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="betalingen-beheren-modular.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Betalingen Beheren</h1>
+                <p>Overzicht van betalingen en terugbetalingen</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="sub-tabs">
+            <a href="#" class="tab-link active">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                    <path d="M2.5 5.83333C2.5 4.91286 3.24619 4.16667 4.16667 4.16667H15.8333C16.7538 4.16667 17.5 4.91286 17.5 5.83333V14.1667C17.5 15.0871 16.7538 15.8333 15.8333 15.8333H4.16667C3.24619 15.8333 2.5 15.0871 2.5 14.1667V5.83333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2.5 8.33333H17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Betalingen Overzicht
+            </a>
+            <a href="../terugbetalingen/terugbetalingen-wachtrij.html" class="tab-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                    <path d="M16.6667 10.8333L10 17.5L3.33334 10.8333M10 2.5V17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Terugbetalingen
+                <span class="tab-badge" id="terugbetalingen-badge">3</span>
+            </a>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <!-- Status Filters -->
+            <div class="status-filters">
+                <button class="filter-chip" data-status="alle" id="filter-alle">
+                    <span>Alle</span>
+                    <span class="filter-count" id="count-alle">24</span>
+                </button>
+                <button class="filter-chip active" data-status="openstaand" id="filter-openstaand">
+                    <span>Openstaand</span>
+                    <span class="filter-count" id="count-openstaand">8</span>
+                </button>
+                <button class="filter-chip" data-status="onderweg" id="filter-onderweg">
+                    <span>Onderweg</span>
+                    <span class="filter-count" id="count-onderweg">5</span>
+                </button>
+                <button class="filter-chip" data-status="betaald" id="filter-betaald">
+                    <span>Betaald</span>
+                    <span class="filter-count" id="count-betaald">9</span>
+                </button>
+                <button class="filter-chip" data-status="mislukt" id="filter-mislukt">
+                    <span>Mislukt</span>
+                    <span class="filter-count" id="count-mislukt">2</span>
+                </button>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="additional-filters">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Zoek op ouder, leerling of product" aria-label="Zoek betalingen">
+                </div>
+                <div class="spacer"></div>
+                <div class="date-range-filter">
+                    <button class="date-range-trigger" id="date-range-trigger" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.66667 1.66666V4.99999M13.3333 1.66666V4.99999M2.5 8.33332H17.5M4.16667 3.33332H15.8333C16.7538 3.33332 17.5 4.07952 17.5 4.99999V16.6667C17.5 17.5871 16.7538 18.3333 15.8333 18.3333H4.16667C3.24619 18.3333 2.5 17.5871 2.5 16.6667V4.99999C2.5 4.07952 3.24619 3.33332 4.16667 3.33332Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="date-range-text">Datum</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container" id="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr id="table-header-row">
+                        <th style="width: 48px;">
+                            <label class="table-checkbox-label">
+                                <input type="checkbox" id="select-all-checkbox">
+                            </label>
+                        </th>
+                        <th>Ouder</th>
+                        <th>Leerling</th>
+                        <th>Product</th>
+                        <th>Betaler</th>
+                        <th>Bedrag</th>
+                        <th>Status</th>
+                        <th><span title="Datum waarop betaling is ontvangen">Betalingsdatum</span></th>
+                        <th style="text-align: center; width: 120px;">Acties</th>
+                    </tr>
+                    <!-- Bulk Actions Row (shown when 2+ items selected) -->
+                    <tr id="bulk-actions-row" style="display: none;">
+                        <th colspan="9" style="padding: 12px 16px; background: var(--primary-50, #f0f4ff); border-bottom: 2px solid var(--primary-200, #c7d7fe);">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--primary-700, #3730a3);">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16.6666 5L7.49998 14.1667L3.33331 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span id="bulk-selection-count">0 betalingen geselecteerd</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div class="actions-dropdown" id="bulk-actions-dropdown">
+                                        <button class="actions-toggle" aria-label="Bulk acties" aria-haspopup="true" aria-expanded="false">
+                                            <span class="toggle-text">Bulk acties</span>
+                                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                        <div class="actions-menu" role="menu">
+                                            <!-- Bulk actions populated dynamically -->
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary" id="btn-clear-selection" style="height: 36px; padding: 0 12px;">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Data populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="table-container" id="empty-state" style="display: none;">
+            <div class="empty-state">
+                <div class="empty-state-icon">💳</div>
+                <h3>Geen betalingen gevonden</h3>
+                <p>Er zijn geen betalingen die voldoen aan je filters.</p>
+                <button class="btn-primary" id="btn-reset-filters">Reset filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Tooltip -->
+    <div class="chart-tooltip" id="chart-tooltip">
+        <div class="tooltip-content" id="tooltip-content"></div>
+    </div>
+
+    <!-- Date Range Selector Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Date Range</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Last 7 days</button>
+                        <button class="quick-select-btn" data-range="last14">Last 14 days</button>
+                        <button class="quick-select-btn" data-range="last30">Last 30 days</button>
+                        <button class="quick-select-btn" data-range="thisMonth">This month</button>
+                        <button class="quick-select-btn" data-range="lastMonth">Last month</button>
+                        <button class="quick-select-btn" data-range="thisYear">This year</button>
+                        <button class="quick-select-btn" data-range="lastYear">Last year</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Start date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Clear start date">Clear</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">End date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Clear end date">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Clear</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Cancel</button>
+                    <button class="btn-primary" id="apply-date-range">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ouder Panel (slide-out from right) -->
+    <div class="ouder-panel-overlay" id="ouder-panel-overlay">
+        <div class="ouder-panel" id="ouder-panel">
+            <div class="panel-header">
+                <h2 id="panel-ouder-naam">Ouder Details</h2>
+                <button class="panel-close-btn" id="panel-close-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Panel content loaded dynamically -->
+            <div class="panel-content" id="panel-content">
+                <p style="text-align: center; padding: 2rem; color: var(--gray-500);">Selecteer een ouder om details te zien</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Selector Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Datum Filter</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Laatste 7 dagen</button>
+                        <button class="quick-select-btn" data-range="last14">Laatste 14 dagen</button>
+                        <button class="quick-select-btn" data-range="last30">Laatste 30 dagen</button>
+                        <button class="quick-select-btn" data-range="thisMonth">Deze maand</button>
+                        <button class="quick-select-btn" data-range="lastMonth">Vorige maand</button>
+                        <button class="quick-select-btn" data-range="thisYear">Dit jaar</button>
+                        <button class="quick-select-btn" data-range="lastYear">Vorig jaar</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Startdatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Wis startdatum">Wis</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">Einddatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Wis einddatum">Wis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Wissen</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Annuleren</button>
+                    <button class="btn-primary" id="apply-date-range">Toepassen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Components JavaScript -->
+    <script src="../../shared/scripts/date-range-filter.js"></script>
+
+    <!-- Feature JavaScript -->
+    <script src="betalingen-beheren-modular.js"></script>
+
+    <!-- Simple Theme Switcher -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+            const themes = {
+                'base': '',
+                'friendly': '../../shared/styles/themes/friendly/theme.css',
+                'corporate': '../../shared/styles/themes/corporate/theme.css'
+            };
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+            window.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'THEME_CHANGE') {
+                    const theme = event.data.theme;
+                    themeLink.href = themes[theme] || '';
+                    localStorage.setItem('geefmee-theme', theme);
+                }
+            });
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'IFRAME_READY' }, '*');
+            }
+        })();
+    </script>
+</body>
+</html>

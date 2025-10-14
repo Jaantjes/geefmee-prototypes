@@ -1,0 +1,23 @@
+/* Bijdrage Overzicht - Filter Layout */
+/* Feature-specific CSS for filter layout (date range styles moved to shared component) */
+
+/* Additional Filters Layout - Custom spacing */
+.additional-filters {
+    display: grid;
+    grid-template-columns: 40% 29% 15% 1% 15%;
+    gap: 0;
+    align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* Stack filters vertically on mobile */
+    .additional-filters {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    .spacer {
+        display: none;
+    }
+}

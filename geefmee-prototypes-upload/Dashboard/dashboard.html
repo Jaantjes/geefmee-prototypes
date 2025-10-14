@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GeefMee</title>
+
+    <!-- Modular CSS Structure - 100% Shared Components -->
+    <link rel="stylesheet" href="../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../shared/styles/base/components.css">
+
+    <!-- Feature-specific Components -->
+    <link rel="stylesheet" href="../shared/styles/components/date-range-filter.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="../Bijdrage-Overzicht/current/bijdrage-overzicht-filters.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Dashboard</h1>
+                <p>Overzicht van acties, betalingen en communicatie</p>
+            </div>
+        </div>
+
+        <!-- KPI Cards - Redesigned for Better Proportions -->
+        <div class="kpi-cards-container">
+            <!-- Totaal Acties Card -->
+            <div class="kpi-card kpi-card-primary">
+                <div class="kpi-icon">📊</div>
+                <div>
+                    <div class="kpi-label">Totaal Acties</div>
+                    <div class="kpi-value" id="kpi-total-actions">10</div>
+                </div>
+            </div>
+
+            <!-- Urgent Card -->
+            <div class="kpi-card kpi-card-warning">
+                <div class="kpi-icon">⚠️</div>
+                <div>
+                    <div class="kpi-label">Urgent</div>
+                    <div class="kpi-value" id="kpi-urgent">5</div>
+                </div>
+            </div>
+
+            <!-- Afgerond Card -->
+            <div class="kpi-card kpi-card-success">
+                <div class="kpi-icon">✅</div>
+                <div>
+                    <div class="kpi-label">Afgerond</div>
+                    <div class="kpi-value" id="kpi-completed">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout: Acties (Left) + Monitoring (Right) -->
+        <div class="dashboard-two-column">
+            <!-- LEFT COLUMN: Acties -->
+            <div class="acties-column">
+                <h2 class="section-title">
+                    <span class="section-icon">⚡</span>
+                    Acties
+                </h2>
+                <div class="action-cards-stack">
+                    <div class="horizontal-action-card" onclick="navigateToAction('instroom')">
+                        <div class="action-card-left">
+                            <div class="action-card-icon-horizontal">🔄</div>
+                            <div class="action-card-content">
+                                <h3 class="action-card-title-horizontal">Instroom Review</h3>
+                                <p class="action-card-subtitle-horizontal">Te verwerken instromen</p>
+                            </div>
+                        </div>
+                        <div class="action-card-badge-horizontal" id="badge-instroom">0</div>
+                    </div>
+
+                    <div class="horizontal-action-card" onclick="navigateToAction('uitstroom')">
+                        <div class="action-card-left">
+                            <div class="action-card-icon-horizontal">⬅️</div>
+                            <div class="action-card-content">
+                                <h3 class="action-card-title-horizontal">Uitstroom Review</h3>
+                                <p class="action-card-subtitle-horizontal">Te verwerken uitstromen</p>
+                            </div>
+                        </div>
+                        <div class="action-card-badge-horizontal" id="badge-uitstroom">0</div>
+                    </div>
+
+                    <div class="horizontal-action-card" onclick="navigateToAction('terugbetalingen')">
+                        <div class="action-card-left">
+                            <div class="action-card-icon-horizontal">💰</div>
+                            <div class="action-card-content">
+                                <h3 class="action-card-title-horizontal">Terugbetalingen</h3>
+                                <p class="action-card-subtitle-horizontal">Goedkeuring vereist</p>
+                            </div>
+                        </div>
+                        <div class="action-card-badge-horizontal" id="badge-terugbetalingen">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Monitoring -->
+            <div class="monitoring-column">
+                <!-- Betaalstatus Section -->
+                <div class="betalingsstatus-overview">
+                    <h2 class="section-title">
+                        <span class="section-icon">📊</span>
+                        Betaalstatus per bijdrage
+                    </h2>
+
+                    <!-- Filters Row -->
+                    <div class="wizard-filters-row">
+                        <div class="wizard-filter-group">
+                            <label>Weergave:</label>
+                            <div class="toggle-buttons">
+                                <button class="toggle-btn active" data-view="bedragen">Bedragen</button>
+                                <button class="toggle-btn" data-view="aantal">Aantal leerlingen</button>
+                            </div>
+                        </div>
+
+                        <div class="wizard-filter-group">
+                            <label>Schooljaar:</label>
+                            <select id="wizard-schooljaar" class="wizard-select">
+                                <option value="2023-2024">2023-2024</option>
+                                <option value="2024-2025" selected>2024-2025</option>
+                                <option value="2025-2026">2025-2026</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bar Charts -->
+                    <div class="bijdrage-charts" id="bijdrage-charts">
+                        <!-- Charts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Communicatie Overzicht - Below Betaalstatus in Right Column -->
+                <div class="communicatie-section">
+                    <div class="communicatie-header">
+                        <h3 class="communicatie-title">
+                            <span class="communicatie-title-icon">📅</span>
+                            Communicatie Overzicht
+                        </h3>
+                        <div class="communicatie-filters">
+                            <button class="filter-toggle active" data-period="week">Deze Week</button>
+                            <button class="filter-toggle" data-period="month">Deze Maand</button>
+                        </div>
+                    </div>
+                    <div class="communicatie-list" id="communicatie-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Tooltip -->
+    <div class="chart-tooltip" id="chart-tooltip">
+        <div class="tooltip-content" id="tooltip-content"></div>
+    </div>
+
+    <!-- Date Range Selector Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Datum Selectie</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Laatste 7 dagen</button>
+                        <button class="quick-select-btn" data-range="last14">Laatste 14 dagen</button>
+                        <button class="quick-select-btn" data-range="last30">Laatste 30 dagen</button>
+                        <button class="quick-select-btn" data-range="thisMonth">Deze maand</button>
+                        <button class="quick-select-btn" data-range="lastMonth">Vorige maand</button>
+                        <button class="quick-select-btn" data-range="thisYear">Dit jaar</button>
+                        <button class="quick-select-btn" data-range="lastYear">Vorig jaar</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Startdatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Clear start date">Clear</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">Einddatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Clear end date">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Wissen</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Annuleren</button>
+                    <button class="btn-primary" id="apply-date-range">Toepassen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dummy data for betalingen
+        const betalingenData = [
+            {
+                id: 'PAY-001',
+                ouder: 'Van der Berg, Jan',
+                leerling: 'Lisa van der Berg',
+                bijdrage: 'Werkweek Rome',
+                betaler: 'Ouder',
+                totaal: 450.00,
+                betaald: 150.00,
+                status: 'onderweg',
+                termijn_current: 2,
+                termijn_totaal: 5,
+                datum: '2024-03-15',
+                klas: '4A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'SEPA Incasso'
+            },
+            {
+                id: 'PAY-002',
+                ouder: 'Jansen, Marie',
+                leerling: 'Tom Jansen',
+                bijdrage: 'Laptop 2024',
+                betaler: 'Stichting Leergeld',
+                totaal: 800.00,
+                betaald: 800.00,
+                status: 'betaald',
+                termijn_current: 1,
+                termijn_totaal: 1,
+                datum: '2024-03-10',
+                klas: '4B',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'Handmatige Overboeking'
+            },
+            {
+                id: 'PAY-003',
+                ouder: 'De Vries, Peter',
+                leerling: 'Emma de Vries',
+                bijdrage: 'Schoolreis Parijs',
+                betaler: 'Ouder',
+                totaal: 350.00,
+                betaald: 0.00,
+                status: 'openstaand',
+                termijn_current: 0,
+                termijn_totaal: 3,
+                datum: '2024-03-20',
+                klas: '5A',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'iDEAL'
+            },
+            {
+                id: 'PAY-004',
+                ouder: 'Bakker, Linda',
+                leerling: 'Sophie Bakker',
+                bijdrage: 'Algemene Bijdrage',
+                betaler: 'Ouder',
+                totaal: 150.00,
+                betaald: 0.00,
+                status: 'mislukt',
+                termijn_current: 0,
+                termijn_totaal: 1,
+                datum: '2024-03-18',
+                klas: '4A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'SEPA Incasso'
+            },
+            {
+                id: 'PAY-005',
+                ouder: 'Smit, Kees',
+                leerling: 'Lucas Smit',
+                bijdrage: 'Werkweek Rome',
+                betaler: 'Ouder',
+                totaal: 450.00,
+                betaald: 450.00,
+                status: 'betaald',
+                termijn_current: 5,
+                termijn_totaal: 5,
+                datum: '2024-02-28',
+                klas: '4A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'iDEAL'
+            },
+            {
+                id: 'PAY-006',
+                ouder: 'Hendriks, Anna',
+                leerling: 'Max Hendriks',
+                bijdrage: 'Laptop 2024',
+                betaler: 'Ouder',
+                totaal: 800.00,
+                betaald: 400.00,
+                status: 'onderweg',
+                termijn_current: 2,
+                termijn_totaal: 4,
+                datum: '2024-03-12',
+                klas: '5B',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'SEPA Incasso'
+            },
+            {
+                id: 'PAY-007',
+                ouder: 'Mulder, Frank',
+                leerling: 'Nina Mulder',
+                bijdrage: 'Schoolreis Parijs',
+                betaler: 'Ouder',
+                totaal: 350.00,
+                betaald: 0.00,
+                status: 'openstaand',
+                termijn_current: 0,
+                termijn_totaal: 3,
+                datum: '2024-03-22',
+                klas: '5A',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'iDEAL'
+            },
+            {
+                id: 'PAY-008',
+                ouder: 'Peters, Sandra',
+                leerling: 'Tim Peters',
+                bijdrage: 'Werkweek Rome',
+                betaler: 'Rabobank Nederland',
+                totaal: 450.00,
+                betaald: 300.00,
+                status: 'onderweg',
+                termijn_current: 3,
+                termijn_totaal: 5,
+                datum: '2024-03-08',
+                klas: '4B',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'Handmatige Overboeking'
+            },
+            {
+                id: 'PAY-009',
+                ouder: 'Van Dijk, Robert',
+                leerling: 'Sarah van Dijk',
+                bijdrage: 'Studiemiddelen 2024',
+                betaler: 'Ouder',
+                totaal: 120.00,
+                betaald: 120.00,
+                status: 'betaald',
+                termijn_current: 1,
+                termijn_totaal: 1,
+                datum: '2024-02-20',
+                klas: '3A',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'iDEAL'
+            },
+            {
+                id: 'PAY-010',
+                ouder: 'Vermeulen, Paula',
+                leerling: 'Kevin Vermeulen',
+                bijdrage: 'Examentraining 2024',
+                betaler: 'Ouder',
+                totaal: 280.00,
+                betaald: 0.00,
+                status: 'openstaand',
+                termijn_current: 0,
+                termijn_totaal: 2,
+                datum: '2024-03-25',
+                klas: '5A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'SEPA Incasso'
+            },
+            {
+                id: 'PAY-011',
+                ouder: 'Koster, Henk',
+                leerling: 'Julia Koster',
+                bijdrage: 'Cultuurdag 2024',
+                betaler: 'Stichting Leergeld',
+                totaal: 45.00,
+                betaald: 45.00,
+                status: 'betaald',
+                termijn_current: 1,
+                termijn_totaal: 1,
+                datum: '2024-03-05',
+                klas: '3B',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'Handmatige Overboeking'
+            },
+            {
+                id: 'PAY-012',
+                ouder: 'Bos, Maria',
+                leerling: 'David Bos',
+                bijdrage: 'Sportdag activiteiten',
+                betaler: 'Ouder',
+                totaal: 35.00,
+                betaald: 35.00,
+                status: 'betaald',
+                termijn_current: 1,
+                termijn_totaal: 1,
+                datum: '2024-03-12',
+                klas: '4A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'iDEAL'
+            },
+            {
+                id: 'PAY-013',
+                ouder: 'De Jong, Hans',
+                leerling: 'Mike de Jong',
+                bijdrage: 'Theaterbezoek klas 5',
+                betaler: 'Ouder',
+                totaal: 60.00,
+                betaald: 30.00,
+                status: 'onderweg',
+                termijn_current: 1,
+                termijn_totaal: 2,
+                datum: '2024-03-18',
+                klas: '5B',
+                periode: 'Q1 2024',
+                rekening: 'nl12rabo',
+                betalingsmethode: 'SEPA Incasso'
+            },
+            {
+                id: 'PAY-014',
+                ouder: 'Wit, Sandra',
+                leerling: 'Anna Wit',
+                bijdrage: 'Muziekles aanvullend',
+                betaler: 'Ouder',
+                totaal: 240.00,
+                betaald: 160.00,
+                status: 'onderweg',
+                termijn_current: 2,
+                termijn_totaal: 3,
+                datum: '2024-03-22',
+                klas: '3A',
+                periode: 'Q1 2024',
+                rekening: 'nl91abna',
+                betalingsmethode: 'SEPA Incasso'
+            }
+        ];
+
+        // ========================================
+        // WIZARD-STYLE BAR CHARTS
+        // ========================================
+
+        // Generate bar charts for bijdragen overview
+        function generateBijdrageCharts(viewMode = 'bedragen') {
+            const chartsContainer = document.getElementById('bijdrage-charts');
+
+            // Get current wizard filters
+            const schooljaar = document.getElementById('wizard-schooljaar').value;
+
+            // Filter data based on wizard filters
+            let filteredData = betalingenData;
+            // Note: schooljaar filter would be implemented when data has schooljaar field
+
+            // Group betalingen by bijdrage with Ouder/Sponsor split
+            const bijdrageGroups = {};
+            filteredData.forEach(betaling => {
+                if (!bijdrageGroups[betaling.bijdrage]) {
+                    bijdrageGroups[betaling.bijdrage] = {
+                        betaaldOuder: 0,
+                        betaaldSponsor: 0,
+                        open: 0,
+                        betaaldOuderCount: 0,
+                        betaaldSponsorCount: 0,
+                        openCount: 0
+                    };
+                }
+
+                const group = bijdrageGroups[betaling.bijdrage];
+
+                if (betaling.status === 'betaald') {
+                    // Split betaald into Ouder vs Sponsor
+                    if (betaling.betaler === 'Ouder') {
+                        group.betaaldOuder += betaling.totaal;
+                        group.betaaldOuderCount++;
+                    } else {
+                        group.betaaldSponsor += betaling.totaal;
+                        group.betaaldSponsorCount++;
+                    }
+                } else {
+                    // All non-betaald statuses = "open"
+                    group.open += betaling.totaal;
+                    group.openCount++;
+                }
+            });
+
+            // Calculate max value for horizontal axis
+            let maxValue = 0;
+            Object.keys(bijdrageGroups).forEach(bijdrageNaam => {
+                const group = bijdrageGroups[bijdrageNaam];
+                const total = viewMode === 'bedragen'
+                    ? (group.betaaldOuder + group.betaaldSponsor + group.open)
+                    : (group.betaaldOuderCount + group.betaaldSponsorCount + group.openCount);
+                if (total > maxValue) maxValue = total;
+            });
+
+            // Round up to nice number for axis
+            const axisMax = Math.ceil(maxValue / 100) * 100;
+
+            // Generate HTML
+            let html = '';
+            Object.keys(bijdrageGroups).forEach(bijdrageNaam => {
+                const group = bijdrageGroups[bijdrageNaam];
+
+                let totalValue, betaaldOuderValue, betaaldSponsorValue, openValue, totalLabel;
+
+                if (viewMode === 'bedragen') {
+                    totalValue = group.betaaldOuder + group.betaaldSponsor + group.open;
+                    betaaldOuderValue = group.betaaldOuder;
+                    betaaldSponsorValue = group.betaaldSponsor;
+                    openValue = group.open;
+                    totalLabel = `€${totalValue.toLocaleString('nl-NL', {minimumFractionDigits: 0, maximumFractionDigits: 0})}`;
+                } else {
+                    totalValue = group.betaaldOuderCount + group.betaaldSponsorCount + group.openCount;
+                    betaaldOuderValue = group.betaaldOuderCount;
+                    betaaldSponsorValue = group.betaaldSponsorCount;
+                    openValue = group.openCount;
+                    totalLabel = `${totalValue}`;
+                }
+
+                // Calculate percentages based on axis max (not just this row's total)
+                const betaaldOuderPercent = axisMax > 0 ? (betaaldOuderValue / axisMax * 100) : 0;
+                const betaaldSponsorPercent = axisMax > 0 ? (betaaldSponsorValue / axisMax * 100) : 0;
+                const openPercent = axisMax > 0 ? (openValue / axisMax * 100) : 0;
+
+                // Prepare tooltip data
+                const tooltipData = {
+                    bijdrage: bijdrageNaam,
+                    betaaldOuder: viewMode === 'bedragen' ? `€${betaaldOuderValue.toFixed(0)}` : betaaldOuderValue,
+                    betaaldSponsor: viewMode === 'bedragen' ? `€${betaaldSponsorValue.toFixed(0)}` : betaaldSponsorValue,
+                    open: viewMode === 'bedragen' ? `€${openValue.toFixed(0)}` : openValue,
+                    total: totalLabel,
+                    viewMode: viewMode
+                };
+
+                html += `
+                    <div class="bijdrage-chart-row" data-tooltip='${JSON.stringify(tooltipData).replace(/'/g, "&apos;")}'>
+                        <div class="bijdrage-chart-label">${bijdrageNaam}</div>
+                        <div class="bijdrage-chart-bar-container">
+                            <div class="bijdrage-chart-bar">
+                                ${betaaldOuderPercent > 0 ? `
+                                    <div class="bar-segment betaald-ouder" style="width: ${betaaldOuderPercent}%">
+                                        ${betaaldOuderPercent > 8 ? `<span class="bar-segment-label">${viewMode === 'bedragen' ? '€' + betaaldOuderValue.toFixed(0) : betaaldOuderValue}</span>` : ''}
+                                    </div>
+                                ` : ''}
+                                ${betaaldSponsorPercent > 0 ? `
+                                    <div class="bar-segment betaald-sponsor" style="width: ${betaaldSponsorPercent}%">
+                                        ${betaaldSponsorPercent > 8 ? `<span class="bar-segment-label">${viewMode === 'bedragen' ? '€' + betaaldSponsorValue.toFixed(0) : betaaldSponsorValue}</span>` : ''}
+                                    </div>
+                                ` : ''}
+                                ${openPercent > 0 ? `
+                                    <div class="bar-segment open" style="width: ${openPercent}%">
+                                        ${openPercent > 8 ? `<span class="bar-segment-label">${viewMode === 'bedragen' ? '€' + openValue.toFixed(0) : openValue}</span>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <div class="bijdrage-chart-total">${totalLabel}</div>
+                    </div>
+                `;
+            });
+
+            // Generate horizontal axis
+            const axisSteps = 5;
+            const stepValue = axisMax / axisSteps;
+            let axisHtml = '<div class="chart-axis">';
+            for (let i = 0; i <= axisSteps; i++) {
+                const value = Math.round(stepValue * i);
+                const label = viewMode === 'bedragen'
+                    ? value.toLocaleString('nl-NL')
+                    : value;
+                axisHtml += `<div class="axis-label">${label}</div>`;
+            }
+            axisHtml += '</div>';
+
+            html += axisHtml;
+
+            // Add legend with 3 colors
+            html += `
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-color betaald-ouder"></div>
+                        <span>Betaald (Ouder)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color betaald-sponsor"></div>
+                        <span>Betaald (Sponsor)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color open"></div>
+                        <span>Open</span>
+                    </div>
+                </div>
+            `;
+
+            chartsContainer.innerHTML = html;
+        }
+
+        // Toggle view mode (bedragen vs aantal leerlingen)
+        let currentViewMode = 'bedragen';
+        document.addEventListener('DOMContentLoaded', () => {
+            generateBijdrageCharts('bedragen');
+
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentViewMode = this.getAttribute('data-view');
+                    generateBijdrageCharts(currentViewMode);
+                    setTimeout(() => initializeChartTooltips(), 50);
+                });
+            });
+
+            // Wizard filter change listeners - charts update when filters change
+            document.getElementById('wizard-schooljaar').addEventListener('change', function() {
+                generateBijdrageCharts(currentViewMode);
+                setTimeout(() => initializeChartTooltips(), 50);
+            });
+
+            // Initialize tooltips
+            initializeChartTooltips();
+        });
+
+        // ========================================
+        // TOOLTIP FUNCTIONALITY FOR CHARTS
+        // ========================================
+
+        function initializeChartTooltips() {
+            const tooltip = document.getElementById('chart-tooltip');
+            const tooltipContent = document.getElementById('tooltip-content');
+
+            // Add event listeners to all chart rows
+            document.querySelectorAll('.bijdrage-chart-row').forEach(row => {
+                row.addEventListener('mouseenter', function(e) {
+                    const data = JSON.parse(this.getAttribute('data-tooltip'));
+                    showTooltip(e, data);
+                });
+
+                row.addEventListener('mousemove', function(e) {
+                    updateTooltipPosition(e);
+                });
+
+                row.addEventListener('mouseleave', function() {
+                    hideTooltip();
+                });
+            });
+
+            function showTooltip(event, data) {
+                const isAantalView = data.viewMode === 'aantal';
+                const unit = isAantalView ? ' leerling' + (data.betaaldOuder != 1 || data.betaaldSponsor != 1 ? 'en' : '') : '';
+
+                tooltipContent.innerHTML = `
+                    <div class="tooltip-title">${data.bijdrage}</div>
+                    <div class="tooltip-divider"></div>
+                    <div class="tooltip-row success">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>${data.betaaldOuder}${isAantalView ? unit : ''} betaald (Ouder)</span>
+                    </div>
+                    <div class="tooltip-row success">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>${data.betaaldSponsor}${isAantalView ? unit : ''} betaald (Sponsor)</span>
+                    </div>
+                    <div class="tooltip-row warning">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <path d="M8 5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>${data.open}${isAantalView ? unit : ''} open</span>
+                    </div>
+                    <div class="tooltip-divider"></div>
+                    <div class="tooltip-total">
+                        <strong>Totaal:</strong> ${data.total}${isAantalView ? ' leerlingen' : ''}
+                    </div>
+                `;
+
+                tooltip.style.opacity = '1';
+                tooltip.style.visibility = 'visible';
+                updateTooltipPosition(event);
+            }
+
+            function updateTooltipPosition(event) {
+                const tooltip = document.getElementById('chart-tooltip');
+                const offset = 15;
+
+                // Position tooltip near cursor
+                let x = event.clientX + offset;
+                let y = event.clientY + offset;
+
+                // Prevent tooltip from going off-screen
+                const tooltipRect = tooltip.getBoundingClientRect();
+                if (x + tooltipRect.width > window.innerWidth) {
+                    x = event.clientX - tooltipRect.width - offset;
+                }
+                if (y + tooltipRect.height > window.innerHeight) {
+                    y = event.clientY - tooltipRect.height - offset;
+                }
+
+                tooltip.style.left = x + 'px';
+                tooltip.style.top = y + 'px';
+            }
+
+            function hideTooltip() {
+                const tooltip = document.getElementById('chart-tooltip');
+                tooltip.style.opacity = '0';
+                tooltip.style.visibility = 'hidden';
+            }
+        }
+    </script>
+
+    <!-- Shared Components JavaScript -->
+    <script src="../shared/scripts/date-range-filter.js"></script>
+
+    <!-- Dashboard Actions & Communicatie Script -->
+    <script src="dashboard.js?v=2"></script>
+
+    <!-- Standalone Theme Loader -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+
+            const themes = {
+                'base': '',
+                'friendly': '../shared/styles/themes/friendly/theme.css',
+                'corporate': '../shared/styles/themes/corporate/theme.css'
+            };
+
+            // Apply saved theme on load
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+        })();
+    </script>
+</body>
+</html>

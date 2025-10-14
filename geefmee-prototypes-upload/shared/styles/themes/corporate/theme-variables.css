@@ -1,0 +1,26 @@
+/* Corporate Theme Variables */
+/* Professional color palette and typography */
+
+:root {
+  /* Corporate Colors */
+  --primary-color: #1e40af;        /* Professional blue */
+  --primary-hover: #1e3a8a;       /* Darker blue */
+  --secondary-color: #64748b;     /* Steel gray */
+  --success-color: #059669;       /* Conservative green */
+  --error-color: #dc2626;         /* Bold red */
+
+  /* Corporate Typography */
+  --font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-weight-base: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Corporate Spacing - More structured */
+  --border-radius: 4px;           /* Sharp, professional corners */
+
+  /* Corporate Shadows - More pronounced */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.2);
+}

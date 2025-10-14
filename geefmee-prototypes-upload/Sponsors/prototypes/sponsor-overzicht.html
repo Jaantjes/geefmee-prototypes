@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsoroverzicht - GeefMee</title>
+
+    <!-- Shared Base CSS (VERPLICHT) -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-Specific Components (optioneel) -->
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/date-range-filter.css">
+
+    <!-- Feature-specific CSS (jouw custom CSS) -->
+    <link rel="stylesheet" href="sponsor-overzicht.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Sponsoroverzicht</h1>
+                <p>Overzicht van alle externe financiers en hun bijdragen</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn-primary" id="btn-nieuwe-sponsor">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3.33337V12.6667M3.33333 8H12.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Nieuwe Sponsor
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <!-- Status Filters -->
+            <div class="status-filters">
+                <button class="filter-chip active" data-status="alle" id="filter-alle">
+                    <span>Alle</span>
+                    <span class="filter-count" id="count-alle">3</span>
+                </button>
+                <button class="filter-chip" data-status="actief" id="filter-actief">
+                    <span>Actief</span>
+                    <span class="filter-count" id="count-actief">2</span>
+                </button>
+                <button class="filter-chip" data-status="inactief" id="filter-inactief">
+                    <span>Inactief</span>
+                    <span class="filter-count" id="count-inactief">1</span>
+                </button>
+                <button class="filter-chip" data-status="lead" id="filter-lead">
+                    <span>Lead</span>
+                    <span class="filter-count" id="count-lead">1</span>
+                </button>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="additional-filters">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Zoek op sponsornaam" aria-label="Zoek sponsors">
+                    <button class="clear-search-btn" id="clear-search-btn" type="button" aria-label="Wis zoekopdracht" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="spacer"></div>
+                <div class="date-range-filter">
+                    <button class="date-range-trigger" id="date-range-trigger" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.66667 1.66666V4.99999M13.3333 1.66666V4.99999M2.5 8.33332H17.5M4.16667 3.33332H15.8333C16.7538 3.33332 17.5 4.07952 17.5 4.99999V16.6667C17.5 17.5871 16.7538 18.3333 15.8333 18.3333H4.16667C3.24619 18.3333 2.5 17.5871 2.5 16.6667V4.99999C2.5 4.07952 3.24619 3.33332 4.16667 3.33332Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="date-range-text">Datum</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container" id="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 48px;">
+                            <label class="table-checkbox-label">
+                                <input type="checkbox" id="select-all-checkbox">
+                            </label>
+                        </th>
+                        <th>Sponsornaam</th>
+                        <th>Contactpersoon</th>
+                        <th style="width: 120px;">Status</th>
+                        <th style="text-align: right;">Aantal Bijdragen</th>
+                        <th style="text-align: right;">Totaalbedrag</th>
+                        <th>Datum</th>
+                        <th style="text-align: center; width: 120px;">Acties</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div class="table-container" id="empty-state" style="display: none;">
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 40V32M32 24H32.027M53.333 32C53.333 43.782 43.782 53.333 32 53.333C20.218 53.333 10.667 43.782 10.667 32C10.667 20.218 20.218 10.667 32 10.667C43.782 10.667 53.333 20.218 53.333 32Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Geen sponsors gevonden</h3>
+                <p id="empty-state-message">Er zijn geen sponsors die voldoen aan je zoekopdracht.</p>
+                <button class="btn-primary" id="btn-reset-filters" onclick="resetFilters()">Reset filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nieuwe Sponsor Modal -->
+    <div class="modal-overlay" id="nieuwe-sponsor-modal" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>Nieuwe Sponsor Toevoegen</h3>
+                <button class="modal-close" onclick="closeNieuweSponsorModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="nieuwe-sponsor-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bedrijfsnaam">Bedrijfsnaam <span class="required">*</span></label>
+                            <input type="text" id="bedrijfsnaam" name="bedrijfsnaam" required placeholder="Bijv. ABC Holding B.V.">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactpersoon">Contactpersoon</label>
+                            <input type="text" id="contactpersoon" name="contactpersoon" placeholder="Bijv. Jan Jansen">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kvk-nr">KVK-nummer</label>
+                            <input type="text" id="kvk-nr" name="kvk-nr" placeholder="Bijv. 12345678">
+                        </div>
+                        <div class="form-group">
+                            <label for="btw-nr">BTW-nummer</label>
+                            <input type="text" id="btw-nr" name="btw-nr" placeholder="Bijv. NL123456789B01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="factuuradres">Factuuradres</label>
+                        <textarea id="factuuradres" name="factuuradres" rows="3" placeholder="Straat 123&#10;1234 AB Plaats"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">E-mail <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="Bijv. info@bedrijf.nl">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefoonnummer">Telefoonnummer</label>
+                            <input type="tel" id="telefoonnummer" name="telefoonnummer" placeholder="Bijv. 06-12345678">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeNieuweSponsorModal()">Annuleren</button>
+                <button class="btn-primary" onclick="saveNieuweSponsor()">Sponsor Toevoegen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Selector Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Datum Filter</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Laatste 7 dagen</button>
+                        <button class="quick-select-btn" data-range="last14">Laatste 14 dagen</button>
+                        <button class="quick-select-btn" data-range="last30">Laatste 30 dagen</button>
+                        <button class="quick-select-btn" data-range="thisMonth">Deze maand</button>
+                        <button class="quick-select-btn" data-range="lastMonth">Vorige maand</button>
+                        <button class="quick-select-btn" data-range="thisYear">Dit jaar</button>
+                        <button class="quick-select-btn" data-range="lastYear">Vorig jaar</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Startdatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Wis startdatum">Wis</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">Einddatum</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Wis einddatum">Wis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Wissen</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Annuleren</button>
+                    <button class="btn-primary" id="apply-date-range">Toepassen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Components JavaScript -->
+    <script src="../../shared/scripts/date-range-filter.js"></script>
+
+    <!-- JavaScript Functionality -->
+    <script src="sponsor-overzicht.js"></script>
+
+    <!-- Standalone Theme Loader -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+            const themes = {
+                'base': '',
+                'friendly': '../../shared/styles/themes/friendly/theme.css',
+                'corporate': '../../shared/styles/themes/corporate/theme.css'
+            };
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+        })();
+    </script>
+</body>
+</html>

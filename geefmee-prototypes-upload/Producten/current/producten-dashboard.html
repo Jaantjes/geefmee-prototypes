@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Overzicht - GeefMee</title>
+
+    <!-- Modular CSS Structure - 100% Shared Components -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-specific Components -->
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/bulk-actions-bar.css">
+    <link rel="stylesheet" href="../../shared/styles/components/type-bijdrage.css">
+    <link rel="stylesheet" href="../../shared/styles/components/date-range-filter.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="../bijdrage-overzicht/current/bijdrage-overzicht-filters.css">
+    <link rel="stylesheet" href="producten-dashboard.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></script>
+</head>
+<body>
+    <!-- Main Content (always visible) -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Product Overzicht</h1>
+                <p>Overzicht van alle beschikbare producten</p>
+            </div>
+            <div class="page-actions">
+                <button class="btn-primary" id="btn-nieuwe-bijdrage" onclick="openNieuwProductPanel()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3.33337V12.6667M3.33333 8H12.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Nieuw Product
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <!-- Status Filters -->
+            <div class="status-filters">
+                <button class="filter-chip active" data-status="alle" id="filter-alle">
+                    <span>Alle</span>
+                    <span class="filter-count" id="count-alle">8</span>
+                </button>
+                <button class="filter-chip" data-status="concept" id="filter-concept">
+                    <span>Concept</span>
+                    <span class="filter-count" id="count-concept">2</span>
+                </button>
+                <button class="filter-chip" data-status="verzendklaar" id="filter-verzendklaar">
+                    <span>Verzendklaar</span>
+                    <span class="filter-count" id="count-verzendklaar">2</span>
+                </button>
+                <button class="filter-chip" data-status="actief" id="filter-actief">
+                    <span>Actief</span>
+                    <span class="filter-count" id="count-actief">3</span>
+                </button>
+                <button class="filter-chip" data-status="gearchiveerd" id="filter-gearchiveerd">
+                    <span>Gearchiveerd</span>
+                    <span class="filter-count" id="count-gearchiveerd">1</span>
+                </button>
+            </div>
+
+            <!-- Additional Filters -->
+            <div class="additional-filters">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Zoek product" aria-label="Zoek producten">
+                </div>
+                <div class="spacer"></div>
+                <div class="form-group" style="margin: 0;">
+                    <select id="filter-type-bijdrage" aria-label="Filter op type bijdrage">
+                        <option value="">Type</option>
+                        <option value="regulier">✓ Regulier</option>
+                        <option value="keuzeartikel">☐ Keuzeactiviteit</option>
+                        <option value="borg">🔐 Borg</option>
+                        <option value="extern">💰 Externe Financiering</option>
+                    </select>
+                </div>
+                <div class="spacer"></div>
+                <div class="date-range-filter">
+                    <button class="date-range-trigger" id="date-range-trigger" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.66667 1.66666V4.99999M13.3333 1.66666V4.99999M2.5 8.33332H17.5M4.16667 3.33332H15.8333C16.7538 3.33332 17.5 4.07952 17.5 4.99999V16.6667C17.5 17.5871 16.7538 18.3333 15.8333 18.3333H4.16667C3.24619 18.3333 2.5 17.5871 2.5 16.6667V4.99999C2.5 4.07952 3.24619 3.33332 4.16667 3.33332Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="date-range-text">Datum</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container" id="table-container">
+            <table class="bijdrage-table">
+                <thead>
+                    <tr id="table-header-row">
+                        <th style="width: 48px;">
+                            <label class="table-checkbox-label">
+                                <input type="checkbox" id="select-all-checkbox" aria-label="Selecteer alle bijdragen">
+                            </label>
+                        </th>
+                        <th>Type</th>
+                        <th>Product</th>
+                        <th>Status</th>
+                        <th>Bedrag</th>
+                        <th>Leerlingen</th>
+                        <th>Activatiedatum</th>
+                        <th style="text-align: center; width: 120px;">Acties</th>
+                    </tr>
+                    <!-- Bulk Actions Row (shown when items selected) -->
+                    <tr id="bulk-actions-row" style="display: none;">
+                        <th colspan="8" style="padding: 12px 16px; background: var(--primary-50, #f0f4ff); border-bottom: 2px solid var(--primary-200, #c7d7fe);">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--primary-700, #3730a3);">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M16.6666 5L7.49998 14.1667L3.33331 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span id="bulk-selection-count">0 bijdragen geselecteerd</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div class="actions-dropdown" id="bulk-actions-dropdown">
+                                        <button class="actions-toggle" aria-label="Bulk acties" aria-haspopup="true" aria-expanded="false">
+                                            <span class="toggle-text">Bulk acties</span>
+                                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </button>
+                                        <div class="actions-menu" role="menu">
+                                            <!-- Bulk actions populated dynamically -->
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary" id="btn-clear-selection" style="height: 36px; padding: 0 12px;">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div class="table-container" id="empty-state" style="display: none;">
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <h3>Geen bijdragen gevonden</h3>
+                <p>Er zijn geen bijdragen die voldoen aan je filters.</p>
+                <button class="btn-primary" id="btn-reset-from-empty">Reset filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archive Confirmation Modal -->
+    <div class="confirmation-modal" id="archive-modal">
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 8V21H3V8M23 3H1V8H23V3ZM10 12H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Bijdrage archiveren
+                </h3>
+            </div>
+            <div class="confirmation-body">
+                <p>Weet je zeker dat je deze bijdrage wilt archiveren?</p>
+                <p><strong id="archive-contribution-name"></strong></p>
+                <p>Gearchiveerde bijdragen worden niet meer getoond in het actieve overzicht, maar blijven beschikbaar voor rapportage.</p>
+            </div>
+            <div class="confirmation-actions">
+                <button class="btn-secondary" id="cancel-archive">Annuleren</button>
+                <button class="btn-primary" id="confirm-archive">Archiveren</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="confirmation-modal" id="delete-modal">
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Bijdrage verwijderen
+                </h3>
+            </div>
+            <div class="confirmation-body">
+                <p>Weet je zeker dat je deze bijdrage permanent wilt verwijderen?</p>
+                <p><strong id="delete-contribution-name"></strong></p>
+                <div class="warning-box">
+                    <p>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                            <path d="M10 6.66663V9.99996M10 13.3333H10.0083M18.3333 9.99996C18.3333 14.6023 14.6024 18.3333 10 18.3333C5.39763 18.3333 1.66667 14.6023 1.66667 9.99996C1.66667 5.39759 5.39763 1.66663 10 1.66663C14.6024 1.66663 18.3333 5.39759 18.3333 9.99996Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Let op: Deze actie kan niet ongedaan worden gemaakt. Alle gegevens van deze bijdrage worden permanent verwijderd.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="confirmation-actions">
+                <button class="btn-secondary" id="cancel-delete">Annuleren</button>
+                <button class="action-btn delete" id="confirm-delete">Verwijderen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Selector Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Date Range</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2026-2027">2026-2027</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Last 7 days</button>
+                        <button class="quick-select-btn" data-range="last14">Last 14 days</button>
+                        <button class="quick-select-btn" data-range="last30">Last 30 days</button>
+                        <button class="quick-select-btn" data-range="thisMonth">This month</button>
+                        <button class="quick-select-btn" data-range="lastMonth">Last month</button>
+                        <button class="quick-select-btn" data-range="thisYear">This year</button>
+                        <button class="quick-select-btn" data-range="lastYear">Last year</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Start date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-start-date" type="button" aria-label="Clear start date">Clear</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">End date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date" placeholder="DD-MM-YYYY">
+                            <button class="clear-date-btn" id="clear-end-date" type="button" aria-label="Clear end date">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Clear</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Cancel</button>
+                    <button class="btn-primary" id="apply-date-range">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel 1: Nieuw Product Aanmaken (hidden by default) -->
+    <div class="inline-panel-overlay" id="panel-nieuw-product-overlay"></div>
+    <div class="inline-panel" id="panel-nieuw-product">
+        <button class="panel-close-btn" onclick="closeNieuwProductPanel()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+        <iframe id="iframe-nieuw-product" style="width: 100%; min-height: 100vh; border: none;"></iframe>
+    </div>
+
+    <!-- Panel 2: Product Activeren (hidden by default) -->
+    <div class="inline-panel-overlay" id="panel-activeren-overlay"></div>
+    <div class="inline-panel" id="panel-activeren">
+        <button class="panel-close-btn" onclick="closeActiverenPanel()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+        <iframe id="iframe-activeren" style="width: 100%; min-height: 100vh; border: none;"></iframe>
+    </div>
+
+    <!-- Shared Components JavaScript -->
+    <script src="../../shared/scripts/date-range-filter.js"></script>
+
+    <!-- JavaScript Functionality -->
+    <script src="../bijdrage-overzicht/current/bijdrage-overzicht-script.js"></script>
+
+    <!-- Type Filtering Logic -->
+    <script src="../bijdrage-overzicht/current/type-filtering-logic.js"></script>
+
+    <!-- Panel scripts, etc. from external file -->
+    <script src="producten-dashboard.js"></script>
+
+    <!-- Simple Theme Switcher -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+            const themes = {
+                'base': '',
+                'friendly': '../../shared/styles/themes/friendly/theme.css',
+                'corporate': '../../shared/styles/themes/corporate/theme.css'
+            };
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+            window.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'THEME_CHANGE') {
+                    const theme = event.data.theme;
+                    themeLink.href = themes[theme] || '';
+                    localStorage.setItem('geefmee-theme', theme);
+                }
+            });
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'IFRAME_READY' }, '*');
+            }
+        })();
+    </script>
+</body>
+</html>

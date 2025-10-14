@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeefMee - Administratie Platform</title>
+
+    <!-- Modular CSS Structure - 100% Shared Components -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Shared Components -->
+    <link rel="stylesheet" href="../../shared/styles/components/theme-switcher.css">
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/bulk-actions-bar.css">
+    <link rel="stylesheet" href="../../shared/styles/components/type-bijdrage.css">
+    <link rel="stylesheet" href="../../shared/styles/components/date-range-filter.css">
+
+    <!-- App Shell CSS -->
+    <link rel="stylesheet" href="app-shell.css">
+
+    <!-- Theme CSS (dynamically loaded by theme switcher) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Compact Theme Switcher -->
+    <div class="theme-switcher-fixed">
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select" class="theme-dropdown">
+            <option value="base">Neutral (Base)</option>
+            <option value="friendly">Friendly</option>
+            <option value="corporate">Corporate</option>
+        </select>
+    </div>
+
+    <!-- Global Navigation Topbar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="logo">GeefMee</div>
+            <nav class="main-nav">
+                <a href="#" data-feature="dashboard" class="nav-link">Dashboard</a>
+                <a href="#" data-feature="producten" class="nav-link">Producten</a>
+                <a href="#" data-feature="communicatie" class="nav-link">Communicatie</a>
+                <a href="#" data-feature="betalingen" class="nav-link">Betalingen</a>
+                <a href="#" data-feature="ouders" class="nav-link">Ouders</a>
+                <a href="#" data-feature="leerlingen" class="nav-link">Leerlingen</a>
+                <a href="#" data-feature="sponsors" class="nav-link">Sponsors</a>
+                <a href="#" data-feature="financieel" class="nav-link">Financiële koppeling</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div id="content-area" class="content-area">
+        <!-- Features will be loaded here dynamically -->
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Laden...</p>
+        </div>
+    </div>
+
+    <!-- App Shell JavaScript -->
+    <script src="app-shell.js"></script>
+
+    <!-- Theme Switcher Script -->
+    <script>
+        // Theme switcher functionality with iframe sync
+        const themeSelect = document.getElementById('theme-select');
+        const themeCss = document.getElementById('theme-css');
+
+        // Theme configuration
+        const themes = {
+            'base': '',
+            'friendly': '../../shared/styles/themes/friendly/theme.css',
+            'corporate': '../../shared/styles/themes/corporate/theme.css'
+        };
+
+        // Apply theme to app-shell
+        function applyTheme(theme) {
+            localStorage.setItem('geefmee-theme', theme);
+
+            // Apply to app-shell
+            if (theme === 'base' || !themes[theme]) {
+                themeCss.href = '';
+            } else {
+                themeCss.href = themes[theme];
+            }
+
+            // Sync with iframe (feature content)
+            syncThemeWithIframe(theme);
+        }
+
+        // Send theme change message to iframe
+        function syncThemeWithIframe(theme) {
+            const iframe = document.getElementById('content-frame');
+            if (iframe && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({
+                    type: 'THEME_CHANGE',
+                    theme: theme,
+                    themePath: themes[theme] || ''
+                }, '*');
+                console.log('[APP-SHELL] Sent theme change to iframe:', theme);
+            }
+        }
+
+        // Load saved theme or default to 'base'
+        const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+        themeSelect.value = savedTheme;
+        applyTheme(savedTheme);
+
+        // Listen for theme changes
+        themeSelect.addEventListener('change', (e) => {
+            applyTheme(e.target.value);
+        });
+
+        // When iframe loads, sync current theme
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'IFRAME_READY') {
+                console.log('[APP-SHELL] Iframe ready, syncing theme');
+                syncThemeWithIframe(savedTheme);
+            }
+        });
+    </script>
+</body>
+</html>

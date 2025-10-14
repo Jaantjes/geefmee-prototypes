@@ -1,0 +1,94 @@
+/* ========================================
+   PRODUCTEN DASHBOARD - Feature-specific CSS
+   ======================================== */
+
+/* Geïntegreerde Producten feature met inline panels
+   - Main view: Bijdrage overzicht
+   - Panel 1: Nieuw Product aanmaken
+   - Panel 2: Product activeren
+*/
+
+/* Uses GeefMee design system variables from:
+   - variables.css (colors, spacing, typography)
+   - layout.css (container, grid systems)
+   - components.css (buttons, forms, tables)
+*/
+
+/* ========================================
+   INLINE PANEL SYSTEM
+   ======================================== */
+
+.inline-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 1200px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+    display: none;
+}
+
+.inline-panel.active {
+    display: block;
+    transform: translateX(0);
+}
+
+.inline-panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.inline-panel-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.panel-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--gray-600);
+    z-index: 10;
+}
+
+.panel-close-btn:hover {
+    color: var(--gray-900);
+}
+
+/* ========================================
+   PANEL IFRAME STYLING
+   ======================================== */
+
+#panel-nieuw-product iframe,
+#panel-activeren iframe {
+    width: 100%;
+    min-height: 100vh;
+    border: none;
+}
+
+/* ========================================
+   BODY STATE MANAGEMENT
+   ======================================== */
+
+/* Hide main content scrollbar when panel is open */
+body.panel-open {
+    overflow: hidden;
+}

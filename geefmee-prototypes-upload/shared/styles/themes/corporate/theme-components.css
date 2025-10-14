@@ -1,0 +1,105 @@
+/* Corporate Theme Component Overrides */
+/* Professional styling tweaks */
+
+/* Corporate Button Styling */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  box-shadow: var(--shadow-md);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+}
+
+.btn-secondary {
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  font-weight: var(--font-weight-semibold);
+  background: white;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Corporate Headers */
+.header {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-md);
+}
+
+.header h1 {
+  color: var(--primary-color);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.5px;
+}
+
+/* Corporate Form Sections */
+.form-section h2 {
+  border-bottom: 3px solid var(--primary-color);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+}
+
+/* Corporate Wizard Steps */
+.step-number {
+  border: 2px solid var(--gray-300);
+  font-weight: var(--font-weight-bold);
+}
+
+.step.active .step-number {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
+}
+
+/* Corporate Form Elements */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  border: 2px solid var(--gray-300);
+  font-weight: var(--font-weight-medium);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+/* Corporate Cards */
+.card,
+.bijdrage-form {
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-200);
+}
+
+/* Corporate Toggle Options */
+.toggle-option {
+  border: 2px solid var(--gray-300);
+  font-weight: var(--font-weight-medium);
+}
+
+.toggle-option:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.1);
+}
+
+/* Corporate Labels */
+.section-label {
+  color: var(--primary-color);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: var(--font-size-sm);
+}

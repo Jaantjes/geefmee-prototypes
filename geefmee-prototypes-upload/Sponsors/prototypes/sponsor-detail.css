@@ -1,0 +1,256 @@
+/* Sponsor Detail - Feature-specific CSS */
+/* Minimale custom styling - maximale hergebruik uit shared components */
+
+/* ============================================================================
+   CUSTOM RULES - SPONSOR DETAIL SPECIFIC
+   ============================================================================ */
+
+/* Sponsor Header - unieke layout voor sponsor detail pagina */
+.sponsor-header {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-6);
+}
+
+.sponsor-header-content {
+    padding: var(--space-8);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-6);
+}
+
+.sponsor-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--primary-50, #f0f4ff);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.sponsor-info {
+    flex: 1;
+}
+
+.sponsor-info h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+    margin-bottom: var(--space-4);
+}
+
+.sponsor-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+}
+
+.meta-item {
+    display: flex;
+    gap: var(--space-2);
+    font-size: var(--font-size-base);
+}
+
+.meta-label {
+    color: var(--gray-600);
+    font-weight: var(--font-weight-medium);
+}
+
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Summary Card - unieke summary widget */
+.sponsor-summary {
+    flex-shrink: 0;
+}
+
+.summary-card {
+    background: var(--primary-50, #f0f4ff);
+    border-radius: var(--border-radius);
+    padding: var(--space-6);
+    text-align: center;
+    min-width: 200px;
+}
+
+.summary-label {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--space-2);
+}
+
+.summary-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-color);
+    margin-bottom: var(--space-1);
+}
+
+.summary-sub {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+}
+
+/* Status Filters - unieke chip filters voor bijdragen */
+.status-filters {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: 999px;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-chip:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-50);
+}
+
+.filter-chip.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 var(--space-2);
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border-radius: 999px;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.filter-chip.active .filter-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Content Sections - unieke section layout */
+.content-section {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-6);
+    overflow: hidden;
+}
+
+.section-header {
+    padding: var(--space-6);
+    border-bottom: 2px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.section-header h2 svg {
+    color: var(--primary-color);
+}
+
+/* Notities Table - unieke tabel voor notities */
+.notities-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.notities-table thead {
+    background: var(--gray-50);
+}
+
+.notities-table th {
+    padding: var(--space-4);
+    text-align: left;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.notities-table tbody tr {
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.notities-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.notities-table td {
+    padding: var(--space-4);
+    font-size: var(--font-size-base);
+    color: var(--gray-900);
+}
+
+/* Notitie Form - unieke form styling */
+.notitie-form {
+    padding: var(--space-6);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+/* Responsive - sponsor header layout aanpassingen */
+@media (max-width: 768px) {
+    .sponsor-header-content {
+        flex-direction: column;
+    }
+
+    .sponsor-summary {
+        width: 100%;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+
+    .sponsor-meta {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .status-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: var(--space-2);
+    }
+}

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Type Bijdrage Components
+   Shared CSS voor Type Bijdrage feature (Radio cards, Info banners, Icons)
+   ========================================================================== */
+
+/* Radio Card Container */
+.type-bijdrage-container {
+    margin-bottom: var(--space-6);
+}
+
+.type-bijdrage-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--space-3);
+    color: var(--gray-900);
+}
+
+/* Radio Cards */
+.radio-cards-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.radio-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.radio-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.radio-card:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.radio-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.radio-card input[type="radio"]:checked + .radio-card-content {
+    border-color: var(--primary-color);
+}
+
+.radio-card.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-bg-subtle, rgba(59, 130, 246, 0.05));
+    box-shadow: 0 0 0 3px var(--primary-bg-subtle, rgba(59, 130, 246, 0.1));
+}
+
+.radio-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.radio-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.radio-card-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.radio-card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--gray-900);
+}
+
+.radio-card-description {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+}
+
+/* Conditional Fields Container */
+.conditional-fields {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--gray-50);
+    animation: fadeInSlide 300ms ease;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.conditional-fields.hidden {
+    display: none;
+}
+
+/* Info Banners */
+.info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--border-radius);
+    margin-top: var(--space-3);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.info-banner-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.info-banner-content {
+    flex: 1;
+}
+
+.info-banner-title {
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+}
+
+/* Info Banner Types */
+.info-banner.borg {
+    background: #fff4e6;
+    border: 1px solid #ffb84d;
+    color: #8b4500;
+}
+
+.info-banner.borg .info-banner-icon {
+    color: var(--accent-orange);
+}
+
+.info-banner.keuzeartikel {
+    background: #e6f7f0;
+    border: 1px solid #5dd3a7;
+    color: #00543d;
+}
+
+.info-banner.keuzeartikel .info-banner-icon {
+    color: var(--accent-green);
+}
+
+.info-banner.extern {
+    background: #f3e8ff;
+    border: 1px solid #c084fc;
+    color: #5b21b6;
+}
+
+.info-banner.extern .info-banner-icon {
+    color: var(--accent-purple);
+}
+
+/* Type Icons (for Bijdrage Overzicht) */
+.type-icon {
+    font-size: 1.25rem;
+    display: inline-block;
+    cursor: help;
+    line-height: 1;
+}
+
+.type-icon-cell {
+    padding: var(--space-2) var(--space-3);
+}
+
+/* Type Badge (Icon + Label) */
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-900);
+    white-space: nowrap;
+}
+
+/* Tooltip for Type Icons */
+.type-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.type-tooltip .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--gray-900);
+    color: white;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+    transition: opacity 0.2s ease;
+}
+
+.type-tooltip .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--gray-900);
+}
+
+.type-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Disabled State for Business Rules */
+.field-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.field-disabled-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.field-disabled-tooltip .disabled-reason {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: var(--gray-900);
+    color: white;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--border-radius);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    margin-bottom: var(--space-1);
+    z-index: 1000;
+}
+
+.field-disabled-tooltip:hover .disabled-reason {
+    display: block;
+}
+
+/* Validation Error State */
+.form-group.has-error .conditional-fields {
+    border-color: var(--error-color, #ef4444);
+}
+
+.form-group.has-error .error-message {
+    display: block;
+    color: var(--error-color, #ef4444);
+    font-size: 0.875rem;
+    margin-top: var(--space-2);
+}
+
+.error-message {
+    display: none;
+}
+
+/* Subtype Radio Buttons (for Externe Financiering) */
+.subtype-radio-group {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+}
+
+.subtype-radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.subtype-radio-option input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+.subtype-radio-option label {
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .radio-cards-group {
+        grid-template-columns: 1fr;
+    }
+
+    .type-tooltip .tooltip-text {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+
+    .type-tooltip .tooltip-text::after {
+        left: auto;
+        right: 10%;
+    }
+}

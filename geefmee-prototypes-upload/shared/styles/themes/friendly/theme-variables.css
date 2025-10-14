@@ -1,0 +1,23 @@
+/* Friendly Theme Variables */
+/* Override only colors and basic properties */
+
+:root {
+  /* Friendly Colors */
+  --primary-color: #059669;        /* Warm green */
+  --primary-hover: #047857;       /* Deeper green */
+  --secondary-color: #6b7280;     /* Soft gray */
+  --success-color: #10b981;       /* Bright success green */
+  --warning-color: #f59e0b;       /* Friendly amber */
+  --error-color: #f87171;         /* Soft red */
+
+  /* Friendly Typography adjustments */
+  --font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Friendly Spacing - More rounded */
+  --border-radius: 12px;          /* Rounded, friendly corners */
+
+  /* Friendly Shadows - Softer */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+}

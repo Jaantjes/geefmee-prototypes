@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nieuw Product - GeefMee</title>
+
+    <!-- Shared CSS in correct order -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="../bijdrage-activeren-checklist/bijdrage-activeren.css">
+
+    <!-- Override styling for Product panel to remove constraints -->
+    <link rel="stylesheet" href="../../shared/styles/components/type-bijdrage.css">
+    <style>
+        .inline-panel-area:has(#panel-product) {
+            padding: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .checklist-section.completed .section-status {
+            color: var(--success-color, #10b981);
+        }
+
+        .summary-section {
+            margin-bottom: var(--space-6, 24px);
+        }
+
+        .summary-section h3 {
+            margin-bottom: var(--space-3, 12px);
+            font-size: var(--font-size-lg, 18px);
+        }
+
+        .summary-card {
+            background: var(--gray-50, #f9fafb);
+            border: 1px solid var(--gray-200, #e5e7eb);
+            border-radius: var(--radius-md, 8px);
+            padding: var(--space-4, 16px);
+        }
+
+        .summary-item {
+            margin-bottom: var(--space-2, 8px);
+        }
+
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .text-muted {
+            color: var(--gray-500, #6b7280);
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: var(--space-3, 12px);
+            justify-content: flex-end;
+        }
+    </style>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="page-title-section">
+                <div class="breadcrumb">
+                    <a href="../Bijdrage-Overzicht/current/bijdrage-overzicht.html">Producten</a>
+                    <span>&nbsp;›&nbsp;</span>
+                    <span>Nieuw Product</span>
+                </div>
+                <h1>Nieuw Product Aanmaken</h1>
+                <p>Configureer alle instellingen voordat je activeert</p>
+            </div>
+        </header>
+
+        <!-- Main: 2-column layout -->
+        <div class="activation-layout">
+
+            <!-- LEFT: Checklist Panel (40%) -->
+            <aside class="checklist-panel">
+
+                <!-- Section 1: Product (Required - Modified from Bijdrage) -->
+                <section class="checklist-section required" id="section-product">
+                    <div class="section-header" onclick="showInlinePanel('product')">
+                        <span class="section-status">⚠️</span>
+                        <div class="section-info">
+                            <h3>Product</h3>
+                            <p class="section-summary">Nog niet geconfigureerd</p>
+                        </div>
+                        <button class="btn-expand">Product Aanmaken →</button>
+                    </div>
+                </section>
+
+                <!-- Section 2: Leerlingen (Required) -->
+                <section class="checklist-section required" id="section-leerlingen">
+                    <div class="section-header" onclick="showInlinePanel('leerlingen')">
+                        <span class="section-status">⚠️</span>
+                        <div class="section-info">
+                            <h3>Leerlingen</h3>
+                            <p class="section-summary">Nog geen leerlingen toegekend</p>
+                        </div>
+                        <button class="btn-expand">Leerlingen Toekennen →</button>
+                    </div>
+                </section>
+
+                <!-- Section 3: Betaler (Required alleen voor externe financiering) -->
+                <section class="checklist-section" id="section-betaler">
+                    <div class="section-header" onclick="showInlinePanel('betaler')">
+                        <span class="section-status">⚠️</span>
+                        <div class="section-info">
+                            <h3>Betaler</h3>
+                            <p class="section-summary">Nog niet geconfigureerd</p>
+                        </div>
+                        <button class="btn-expand">Betaler Instellen →</button>
+                    </div>
+                </section>
+
+                <!-- Section 4: Communicatie & Verzending (Wizard: Kanaal + Bericht + Timing) -->
+                <section class="checklist-section optional" id="section-communicatie">
+                    <div class="section-header" onclick="showWizard()">
+                        <span class="section-status">○</span>
+                        <div class="section-info">
+                            <h3>Communicatie & Verzending</h3>
+                            <p class="section-summary">Nog niet geconfigureerd</p>
+                        </div>
+                        <button class="btn-expand">Wizard Starten →</button>
+                    </div>
+                </section>
+
+                <!-- Section 5: Activatie Overzicht (NEW - Final Step) -->
+                <section class="checklist-section optional" id="section-activatie">
+                    <div class="section-header section-header-stacked" onclick="showInlinePanel('activatie')">
+                        <span class="section-status">📊</span>
+                        <div class="section-info section-info-stacked">
+                            <h3>Activatie</h3>
+                            <h3>Overzicht</h3>
+                            <p class="section-summary">Laatste stap</p>
+                        </div>
+                        <button class="btn-expand">Overzicht Bekijken →</button>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- RIGHT: Inline Panel Area (replaces modal system) -->
+            <main class="inline-panel-area">
+                <!-- Placeholder: Inline panels will be shown here when clicking sidebar items -->
+                <div class="inline-panel-placeholder">
+                    <p>👈 Selecteer een stap uit de checklist om te beginnen</p>
+                </div>
+            </main>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-bar" style="display: none;">
+            <!-- Footer removed - no draft saving needed -->
+        </div>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Communicatie & Verzending Wizard (Hidden template for inline panel) -->
+    <div class="modal-overlay" id="modal-wizard" style="display: none;">
+        <div class="inline-panel-header">
+            <h2>📬 Communicatie & Verzending</h2>
+            <p class="section-description">Configureer kanaal, bericht en verzendtiming in één wizard</p>
+        </div>
+
+        <!-- Wizard Progress Steps -->
+            <div class="wizard-progress">
+                <div class="wizard-step wizard-step-active" data-step="1">
+                    <div class="wizard-step-number">1</div>
+                    <span class="wizard-step-label">Kanaal</span>
+                </div>
+                <div class="wizard-step-connector"></div>
+                <div class="wizard-step" data-step="2">
+                    <div class="wizard-step-number">2</div>
+                    <span class="wizard-step-label">Bericht</span>
+                </div>
+                <div class="wizard-step-connector"></div>
+                <div class="wizard-step" data-step="3">
+                    <div class="wizard-step-number">3</div>
+                    <span class="wizard-step-label">Timing</span>
+                </div>
+            </div>
+
+            <div class="wizard-body">
+                <!-- Step 1: Kanaal Kiezen -->
+                <div class="wizard-content wizard-content-active" data-step="1">
+                    <h4 class="wizard-content-title">Selecteer Communicatiekanaal</h4>
+
+                    <!-- Ouders Kanaal Keuze (voor regulier/keuzeartikel/borg) -->
+                    <div class="wizard-tab-content wizard-tab-content-active" id="tab-ouders-kanaal">
+                        <p class="wizard-help-text">Kies hoe ouders een notificatie ontvangen over de bijdrage</p>
+
+                        <div class="channel-cards" id="channel-cards-ouders">
+                            <!-- Email Channel -->
+                            <div class="channel-card channel-card-active" data-channel="email-ouders">
+                                <div class="channel-card-header">
+                                    <div class="channel-info">
+                                        <span class="channel-icon">📧</span>
+                                        <span class="channel-name">Email Notificatie</span>
+                                    </div>
+                                    <input type="radio" name="ouders-channel" class="channel-radio" value="email" checked>
+                                </div>
+                                <div class="channel-card-body">
+                                    <div class="channel-availability">Email aanwezig</div>
+                                    <div class="coverage-bar-container">
+                                        <div class="coverage-bar">
+                                            <div class="coverage-fill" style="width: 100%;"></div>
+                                        </div>
+                                        <div class="coverage-stats-inline">
+                                            <span class="coverage-count">8/8</span>
+                                            <span class="coverage-percentage">(100%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Channel -->
+                            <div class="channel-card" data-channel="whatsapp-ouders">
+                                <div class="channel-card-header">
+                                    <div class="channel-info">
+                                        <span class="channel-icon">💬</span>
+                                        <span class="channel-name">WhatsApp Notificatie</span>
+                                    </div>
+                                    <input type="radio" name="ouders-channel" class="channel-radio" value="whatsapp">
+                                </div>
+                                <div class="channel-card-body">
+                                    <div class="channel-availability">WhatsApp nummer aanwezig</div>
+                                    <div class="coverage-bar-container">
+                                        <div class="coverage-bar">
+                                            <div class="coverage-fill coverage-fill-warning" style="width: 75%;"></div>
+                                        </div>
+                                        <div class="coverage-stats-inline">
+                                            <span class="coverage-count">6/8</span>
+                                            <span class="coverage-percentage">(75%)</span>
+                                            <span class="coverage-warning">⚠️</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SMS Channel -->
+                            <div class="channel-card" data-channel="sms-ouders">
+                                <div class="channel-card-header">
+                                    <div class="channel-info">
+                                        <span class="channel-icon">📱</span>
+                                        <span class="channel-name">SMS Notificatie</span>
+                                    </div>
+                                    <input type="radio" name="ouders-channel" class="channel-radio" value="sms">
+                                </div>
+                                <div class="channel-card-body">
+                                    <div class="channel-availability">Mobiel nummer aanwezig</div>
+                                    <div class="coverage-bar-container">
+                                        <div class="coverage-bar">
+                                            <div class="coverage-fill" style="width: 88%;"></div>
+                                        </div>
+                                        <div class="coverage-stats-inline">
+                                            <span class="coverage-count">7/8</span>
+                                            <span class="coverage-percentage">(88%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sponsors Kanaal (altijd Email) - alleen voor externe financiering -->
+                    <div class="wizard-tab-content" id="tab-sponsors-kanaal" style="display:none;">
+                        <p class="wizard-help-text">Sponsors ontvangen altijd een professionele factuur via email</p>
+
+                        <div class="wizard-info-box">
+                            <span class="wizard-info-icon">📧</span>
+                            <div class="wizard-info-content">
+                                <strong>Email Factuur</strong>
+                                <p>Automatisch gegenereerde factuur met betaalinstructies</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Bericht Opstellen -->
+                <div class="wizard-content" data-step="2">
+                    <h4 class="wizard-content-title">Stel Bericht Op</h4>
+
+                    <!-- Ouders Bericht - voor regulier/keuzeartikel/borg -->
+                    <div class="wizard-tab-content wizard-tab-content-active" id="tab-ouders-bericht">
+                        <p class="wizard-help-text">Dit bericht zien ouders in de GeefMee app/website</p>
+
+                        <div class="form-group">
+                            <label for="wizard-ouders-subject">Onderwerp</label>
+                            <input type="text" id="wizard-ouders-subject" placeholder="Bijv. Schoolweek Londen 2025" value="Schoolweek Londen 2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wizard-ouders-body">Bericht tekst</label>
+                            <textarea id="wizard-ouders-body" rows="8" placeholder="Typ hier uw bericht voor de ouders...">Beste ouders,
+
+Binnenkort gaat de 5e klas op schoolreis naar Londen. Dit is een educatieve reis waarbij de leerlingen kennis maken met de Engelse cultuur en geschiedenis.
+
+De reis vindt plaats van 15-19 april 2025.</textarea>
+                        </div>
+
+                        <div class="auto-added-section">
+                            <label class="section-sublabel">✨ Automatisch toegevoegd:</label>
+                            <ul class="auto-added-list">
+                                <li>💰 Bedrag per leerling</li>
+                                <li>📅 Uiterste betaaldatum</li>
+                                <li>💳 Betaalknoppen</li>
+                                <li>👤 Naam kind</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sponsors Bericht - alleen voor externe financiering -->
+                    <div class="wizard-tab-content" id="tab-sponsors-bericht" style="display:none;">
+                        <p class="wizard-help-text">Sponsors ontvangen deze email met factuur en betaalinstructies</p>
+
+                        <div class="form-group">
+                            <label for="wizard-sponsor-subject">Email onderwerp</label>
+                            <input type="text" id="wizard-sponsor-subject" placeholder="Factuur - Sponsoring" value="Factuur - Sponsoring Schoolweek Londen 2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wizard-sponsor-body">Email bericht</label>
+                            <textarea id="wizard-sponsor-body" rows="10" placeholder="Typ hier de email tekst...">Beste {SPONSOR_NAAM},
+
+Hartelijk dank voor uw sponsoring van de Schoolweek Londen 2025.
+
+Bijgaand treft u de factuur aan voor het afgesproken sponsorbedrag.
+
+Met vriendelijke groet,
+Jan Tinbergen College</textarea>
+                        </div>
+
+                        <div class="variables-section">
+                            <label class="section-sublabel">🔤 Beschikbare variabelen:</label>
+                            <div class="variables-chips">
+                                <span class="variable-chip">{SPONSOR_NAAM}</span>
+                                <span class="variable-chip">{SPONSOR_BEDRAG}</span>
+                                <span class="variable-chip">{FACTUUR_NR}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Timing Instellen -->
+                <div class="wizard-content" data-step="3">
+                    <h4 class="wizard-content-title">Verzendtiming Configureren</h4>
+
+                    <!-- Ouders Timing - voor regulier/keuzeartikel/borg -->
+                    <div class="wizard-tab-content wizard-tab-content-active" id="tab-ouders-timing">
+                        <p class="wizard-help-text">Configureer wanneer ouders het betalingsverzoek ontvangen</p>
+
+                        <div class="timing-choice">
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="wizard-ouders-timing" value="now" checked>
+                                    <span>Nu versturen</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="wizard-ouders-timing" value="scheduled">
+                                    <span>Verstuur later</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="scheduled-section" id="wizard-ouders-scheduled" style="display: none;">
+                            <h4>📅 Geplande Verzending</h4>
+                            <div class="datetime-grid">
+                                <div class="form-group">
+                                    <label for="wizard-ouders-date">Datum</label>
+                                    <input type="date" id="wizard-ouders-date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wizard-ouders-time">Tijd</label>
+                                    <select id="wizard-ouders-time">
+                                        <option value="">Selecteer tijd</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="15:00">15:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reminders-section">
+                            <h4>🔔 Herinneringen</h4>
+                            <p class="help-text">Automatische herinneringen voor ouders die nog niet betaald hebben</p>
+                            <div id="wizard-ouders-reminders"></div>
+                            <button type="button" class="btn-link" onclick="addWizardReminder('ouders')">+ Herinnering toevoegen</button>
+                        </div>
+                    </div>
+
+                    <!-- Sponsors Timing - alleen voor externe financiering -->
+                    <div class="wizard-tab-content" id="tab-sponsors-timing" style="display:none;">
+                        <p class="wizard-help-text">Configureer wanneer sponsors de factuur ontvangen</p>
+
+                        <div class="timing-choice">
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="wizard-sponsors-timing" value="now" checked>
+                                    <span>Nu versturen</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="wizard-sponsors-timing" value="scheduled">
+                                    <span>Verstuur later</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="scheduled-section" id="wizard-sponsors-scheduled" style="display: none;">
+                            <h4>📅 Geplande Verzending</h4>
+                            <div class="datetime-grid">
+                                <div class="form-group">
+                                    <label for="wizard-sponsors-date">Datum</label>
+                                    <input type="date" id="wizard-sponsors-date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wizard-sponsors-time">Tijd</label>
+                                    <select id="wizard-sponsors-time">
+                                        <option value="">Selecteer tijd</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="15:00">15:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-terms-section">
+                            <h4>💳 Betalingstermijn</h4>
+                            <div class="form-group">
+                                <label for="wizard-payment-terms">Betalen binnen</label>
+                                <select id="wizard-payment-terms">
+                                    <option value="14">14 dagen</option>
+                                    <option value="30" selected>30 dagen</option>
+                                    <option value="60">60 dagen</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Footer Navigation -->
+            <div class="wizard-footer">
+                <div class="wizard-nav-left">
+                    <button class="btn-secondary" onclick="handleAnnuleren()">Annuleren</button>
+                    <button class="btn-secondary" id="wizard-prev" onclick="wizardPrevStep()" style="display: none;">← Vorige</button>
+                </div>
+                <div class="wizard-step-info">
+                    <span id="wizard-step-text">Stap 1 van 3</span>
+                </div>
+                <div class="wizard-nav-right">
+                    <button class="btn-primary" id="wizard-next" onclick="wizardNextStep()">Volgende →</button>
+                    <!-- Wizard-finish button changed to also say "Volgende" and navigate to Activatie -->
+                    <button class="btn-primary" id="wizard-finish" onclick="finishCommunicatieWizard()" style="display: none;">Volgende →</button>
+                </div>
+            </div>
+    </div>
+
+    <!-- Dummy elements for old scripts -->
+    <div class="preview-card" style="display: none;"></div>
+
+    <!-- Error prevention wrapper -->
+    <script>
+        // Override functions that would cause errors from external scripts
+        window.updatePreview = function() {
+            // Safe no-op version
+            const previewPanel = document.querySelector('.preview-card');
+            if (previewPanel) {
+                previewPanel.innerHTML = '';
+            }
+        };
+        window.renderGeneralOverview = function() { return ''; };
+        window.attachActivationListener = function() { /* no-op */ };
+    </script>
+
+    <!-- Leerlingen Modal -->
+    <div class="modal-overlay" id="modal-leerlingen" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>👥 Leerlingen Selecteren</h3>
+                <button class="modal-close" onclick="closeEditModal('leerlingen')">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Context Box: Geselecteerde Bijdrage -->
+                <div class="context-box">
+                    <label class="context-label">Geselecteerde bijdrage:</label>
+                    <div class="bijdrage-pill">
+                        <span class="bijdrage-name">Schoolweek Londen 2025</span>
+                    </div>
+                </div>
+
+                <!-- Snelle Filters (Presets) -->
+                <div class="filter-section">
+                    <label class="filter-section-label">⚡ Snelle filters:</label>
+                    <div class="filter-presets">
+                        <button type="button" class="filter-chip" onclick="applyPreset('alle')">Alle leerlingen</button>
+                        <button type="button" class="filter-chip" onclick="applyPreset('havo-vwo')">HAVO/VWO</button>
+                        <button type="button" class="filter-chip" onclick="applyPreset('vmbo')">VMBO</button>
+                        <button type="button" class="filter-chip" onclick="applyPreset('bovenbouw')">Bovenbouw</button>
+                    </div>
+                </div>
+
+                <!-- Gedetailleerde Filters (Dropdowns) -->
+                <div class="filter-section">
+                    <label class="filter-section-label">🔍 Gedetailleerde filters:</label>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="filter-schooljaar">Schooljaar</label>
+                            <select id="filter-schooljaar" class="filter-dropdown" onchange="filterLeerlingen()">
+                                <option value="">Alle</option>
+                                <option value="4">Leerjaar 4</option>
+                                <option value="5">Leerjaar 5</option>
+                                <option value="6">Leerjaar 6</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-klas">Klas</label>
+                            <select id="filter-klas" class="filter-dropdown" onchange="filterLeerlingen()">
+                                <option value="">Alle</option>
+                                <option value="4A">HAVO 4A</option>
+                                <option value="4B">HAVO 4B</option>
+                                <option value="4C">VWO 4C</option>
+                                <option value="5A">5A</option>
+                                <option value="5B">5B</option>
+                                <option value="6A">6A</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-vak">Vak</label>
+                            <select id="filter-vak" class="filter-dropdown" onchange="filterLeerlingen()">
+                                <option value="">Alle</option>
+                                <option value="Wiskunde">Wiskunde</option>
+                                <option value="Engels">Engels</option>
+                                <option value="Nederlands">Nederlands</option>
+                                <option value="Biologie">Biologie</option>
+                                <option value="Scheikunde">Scheikunde</option>
+                                <option value="Natuurkunde">Natuurkunde</option>
+                                <option value="Geschiedenis">Geschiedenis</option>
+                                <option value="Aardrijkskunde">Aardrijkskunde</option>
+                                <option value="Economie">Economie</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group filter-group-search">
+                            <label for="filter-search">Zoek leerling</label>
+                            <input type="text" id="filter-search" class="filter-search" placeholder="Zoeken..." oninput="filterLeerlingen()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions">
+                    <button type="button" class="btn-link" onclick="selectAllLeerlingen()">Alles selecteren</button>
+                    <button type="button" class="btn-link" onclick="deselectAllLeerlingen()">Alles deselecteren</button>
+                </div>
+
+                <!-- Leerlingen Table -->
+                <div class="table-container">
+                    <table class="leerlingen-table" id="leerlingen-table">
+                        <thead>
+                            <tr>
+                                <th width="40"></th>
+                                <th>Naam</th>
+                                <th>Klas</th>
+                                <th>Vak</th>
+                                <th>Schooljaar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leerlingen-tbody">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="footer-counter">
+                    <strong id="selected-count">0</strong> leerlingen geselecteerd
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeEditModal('leerlingen')">Annuleren</button>
+                    <button class="btn-primary" onclick="saveSection('leerlingen')">Opslaan Selectie</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Betaler Modal -->
+    <div class="modal-overlay" id="modal-betaler" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>💳 Betaler Configureren</h3>
+                <button class="modal-close" onclick="closeEditModal('betaler')">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <p class="section-description">
+                    Configureer de betalingsstructuur per type betaler.
+                </p>
+
+                <!-- Tab Content Container -->
+                <div class="tab-content-container">
+
+                    <!-- OUDERS BETALING - voor regulier/keuzeartikel/borg -->
+                    <div class="tab-content tab-content-active" id="tab-ouders-betaler">
+                        <div class="tab-info-box">
+                            <strong>👨‍👩‍👧‍👦 Betaling door Ouders</strong>
+                            <p>Bedrag ingesteld tijdens bijdrage aanmaken</p>
+                        </div>
+
+                        <!-- Ouders Payment Component -->
+                        <div id="ouders-payment-container"></div>
+                    </div>
+
+                    <!-- SPONSOR BETALING - alleen voor externe financiering -->
+                    <div class="tab-content" id="tab-sponsors-betaler" style="display:none;">
+                        <div class="tab-info-box">
+                            <strong>🏢 Betaling door Sponsors</strong>
+                            <p>Wijs sponsors toe aan betalingsslots</p>
+                        </div>
+
+                        <!-- Sponsors Payment Components -->
+                        <div id="sponsors-payment-container"></div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeEditModal('betaler')">Annuleren</button>
+                <button class="btn-primary" onclick="saveSection('betaler')">Opslaan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Communicatie Modal -->
+    <div class="modal-overlay" id="modal-communicatie" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>📢 Communicatie Configureren</h3>
+                <button class="modal-close" onclick="closeEditModal('communicatie')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="section-description">
+                    Configureer hoe ouders en sponsors een notificatie krijgen over een bijdrage.
+                </p>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-button tab-button-active" data-tab="ouders-comm" onclick="switchCommunicatieTab('ouders')">
+                        👨‍👩‍👧‍👦 Ouders Kanalen
+                    </button>
+                    <button class="tab-button" data-tab="sponsors-comm" onclick="switchCommunicatieTab('sponsors')">
+                        🏢 Sponsor Kanalen
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div class="tab-content-container">
+
+                    <!-- OUDERS TAB -->
+                    <div class="tab-content tab-content-active" id="tab-ouders-comm">
+                        <div class="tab-info-box">
+                            <strong>📱 Notificatie Kanalen voor Ouders</strong>
+                            <p>Email/WhatsApp/SMS sturen een notificatie: "Er staat een bericht klaar over [KIND_NAAM] in de GeefMee app / website"</p>
+                        </div>
+
+                        <div class="channel-cards" id="channel-cards-ouders">
+                        <!-- Email Channel -->
+                        <div class="channel-card channel-card-active" data-channel="email-ouders">
+                            <div class="channel-card-header">
+                                <div class="channel-info">
+                                    <span class="channel-icon">📧</span>
+                                    <span class="channel-name">Email Notificatie</span>
+                                </div>
+                                <input type="radio" name="ouders-channel" class="channel-radio" value="email" checked onchange="selectChannel('email', 'ouders')">
+                            </div>
+                            <div class="channel-card-body">
+                                <div class="channel-availability">Email aanwezig</div>
+                                <div class="coverage-bar-container">
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill" style="width: 100%;"></div>
+                                    </div>
+                                    <div class="coverage-stats-inline">
+                                        <span class="coverage-count">8/8</span>
+                                        <span class="coverage-percentage">(100%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Channel -->
+                        <div class="channel-card" data-channel="whatsapp-ouders">
+                            <div class="channel-card-header">
+                                <div class="channel-info">
+                                    <span class="channel-icon">💬</span>
+                                    <span class="channel-name">WhatsApp Notificatie</span>
+                                </div>
+                                <input type="radio" name="ouders-channel" class="channel-radio" value="whatsapp" onchange="selectChannel('whatsapp', 'ouders')">
+                            </div>
+                            <div class="channel-card-body">
+                                <div class="channel-availability">WhatsApp nummer aanwezig</div>
+                                <div class="coverage-bar-container">
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill coverage-fill-warning" style="width: 75%;"></div>
+                                    </div>
+                                    <div class="coverage-stats-inline">
+                                        <span class="coverage-count">6/8</span>
+                                        <span class="coverage-percentage">(75%)</span>
+                                        <span class="coverage-warning">⚠️</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SMS Channel -->
+                        <div class="channel-card" data-channel="sms-ouders">
+                            <div class="channel-card-header">
+                                <div class="channel-info">
+                                    <span class="channel-icon">📱</span>
+                                    <span class="channel-name">SMS Notificatie</span>
+                                </div>
+                                <input type="radio" name="ouders-channel" class="channel-radio" value="sms" onchange="selectChannel('sms', 'ouders')">
+                            </div>
+                            <div class="channel-card-body">
+                                <div class="channel-availability">Mobiel nummer aanwezig</div>
+                                <div class="coverage-bar-container">
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill" style="width: 88%;"></div>
+                                    </div>
+                                    <div class="coverage-stats-inline">
+                                        <span class="coverage-count">7/8</span>
+                                        <span class="coverage-percentage">(88%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        <div class="channel-summary">
+                            <strong id="ouders-channels-count">1</strong> kanaal geselecteerd voor ouders
+                        </div>
+                    </div>
+
+                    <!-- SPONSORS TAB -->
+                    <div class="tab-content" id="tab-sponsors-comm">
+                        <div class="tab-info-box">
+                            <strong>📧 Factuur Email voor Sponsors</strong>
+                            <p>Sponsors ontvangen een professionele factuur email met betaalinstructies</p>
+                        </div>
+
+                        <div class="sponsor-comm-config">
+
+                        <!-- Factuur Type Selection -->
+                        <div class="factuur-type-section">
+                            <label class="section-sublabel">Factuur verzendmethode:</label>
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="sponsor-factuur-type" value="direct" checked onchange="updateSponsorFactuurType('direct')">
+                                    <span>📄 Direct factuur (PDF in email)</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="sponsor-factuur-type" value="portal" onchange="updateSponsorFactuurType('portal')">
+                                    <span>🔗 Portal notificatie (vereist sponsor login)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Factuur Options (Only for "direct" type) -->
+                        <div class="factuur-options" id="factuur-options" style="display: block;">
+                            <label class="section-sublabel">Factuur opties:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="pdf-bijlage" checked>
+                                    <span>📎 PDF bijlage genereren</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="betaallink" checked>
+                                    <span>💳 Betaallink toevoegen</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="cc-financien">
+                                    <span>📧 CC naar school financiën</span>
+                                </label>
+                            </div>
+                        </div>
+                        </div> <!-- Close sponsor-comm-config -->
+                    </div>
+
+                        <div class="channel-summary">
+                            Email factuur wordt verzonden naar <strong id="sponsors-count">2</strong> sponsors
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeEditModal('communicatie')">Annuleren</button>
+                <button class="btn-primary" onclick="saveSection('communicatie')">Opslaan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bericht Modal -->
+    <div class="modal-overlay" id="modal-bericht" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>📧 Bericht Configureren</h3>
+                <button class="modal-close" onclick="closeEditModal('bericht')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="section-description">
+                    Stel berichten op voor ouders (in-app) en sponsors (factuur email)
+                </p>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-button tab-button-active" data-tab="ouders" onclick="switchBerichtTab('ouders')">
+                        👨‍👩‍👧‍👦 Ouders Bericht
+                    </button>
+                    <button class="tab-button" data-tab="sponsors" onclick="switchBerichtTab('sponsors')">
+                        🏢 Sponsor Email
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div class="tab-content-container">
+
+                    <!-- OUDERS TAB -->
+                    <div class="tab-content tab-content-active" id="tab-ouders">
+                        <div class="tab-info-box">
+                            <strong>📱 In-App / Website Notificatie</strong>
+                            <p>Dit bericht zien ouders in de GeefMee app of website na het klikken op de notificatie.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ouders-subject">Onderwerp</label>
+                            <input
+                                type="text"
+                                id="ouders-subject"
+                                placeholder="Bijv. Schoolweek Londen 2025"
+                                value="Schoolweek Londen 2025"
+                                oninput="updateOudersPreview()">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ouders-body">Bericht tekst</label>
+                            <textarea
+                                id="ouders-body"
+                                rows="8"
+                                placeholder="Typ hier uw bericht voor de ouders..."
+                                oninput="updateOudersPreview()">Beste ouders,
+
+Binnenkort gaat de 5e klas op schoolreis naar Londen. Dit is een educatieve reis waarbij de leerlingen kennis maken met de Engelse cultuur en geschiedenis.
+
+De reis vindt plaats van 15-19 april 2025.</textarea>
+                        </div>
+
+                        <div class="auto-added-section">
+                            <label class="section-sublabel">✨ Automatisch toegevoegd aan bericht:</label>
+                            <ul class="auto-added-list">
+                                <li>💰 Bedrag per leerling (€270,00)</li>
+                                <li>📅 Uiterste betaaldatum (15 maart 2025)</li>
+                                <li>💳 Betaalknoppen (Direct betalen / Termijnplan aanvragen)</li>
+                                <li>👤 Naam kind</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SPONSORS TAB -->
+                    <div class="tab-content" id="tab-sponsors">
+                        <div class="tab-info-box">
+                            <strong>📧 Factuur Email voor Sponsors</strong>
+                            <p>Sponsors ontvangen deze email met een PDF factuur en betaalinstructies.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sponsor-subject">Email onderwerp</label>
+                            <input
+                                type="text"
+                                id="sponsor-subject"
+                                placeholder="Bijv. Factuur - Sponsoring Schoolweek Londen 2025"
+                                value="Factuur - Sponsoring Schoolweek Londen 2025"
+                                oninput="updateSponsorPreview()">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sponsor-body">Email bericht</label>
+                            <textarea
+                                id="sponsor-body"
+                                rows="10"
+                                placeholder="Typ hier de email tekst voor sponsors..."
+                                oninput="updateSponsorPreview()">Beste {SPONSOR_NAAM},
+
+Hartelijk dank voor uw sponsoring van de Schoolweek Londen 2025 voor onze leerlingen.
+
+Bijgaand treft u de factuur aan voor het afgesproken sponsorbedrag.
+
+Bedrag: €{SPONSOR_BEDRAG}
+Factuurnummer: {FACTUUR_NR}
+Betalingstermijn: 30 dagen
+
+U kunt het bedrag overmaken naar:
+IBAN: NL12 ABCD 0123 4567 89
+t.n.v. Jan Tinbergen College
+o.v.v. {FACTUUR_NR}
+
+Of gebruik de betaallink in deze email voor directe betaling.
+
+Met vriendelijke groet,
+Financiële Administratie
+Jan Tinbergen College</textarea>
+                        </div>
+
+                        <div class="variables-section">
+                            <label class="section-sublabel">🔤 Beschikbare variabelen:</label>
+                            <div class="variables-chips">
+                                <span class="variable-chip" onclick="insertVariable('sponsor-body', '{SPONSOR_NAAM}')">{SPONSOR_NAAM}</span>
+                                <span class="variable-chip" onclick="insertVariable('sponsor-body', '{SPONSOR_BEDRAG}')">{SPONSOR_BEDRAG}</span>
+                                <span class="variable-chip" onclick="insertVariable('sponsor-body', '{FACTUUR_NR}')">{FACTUUR_NR}</span>
+                                <span class="variable-chip" onclick="insertVariable('sponsor-body', '{BIJDRAGE_NAAM}')">{BIJDRAGE_NAAM}</span>
+                                <span class="variable-chip" onclick="insertVariable('sponsor-body', '{SCHOOL_NAAM}')">{SCHOOL_NAAM}</span>
+                            </div>
+                        </div>
+
+                        <div class="auto-added-section">
+                            <label class="section-sublabel">✨ Automatisch toegevoegd:</label>
+                            <ul class="auto-added-list">
+                                <li>📎 PDF Factuur bijlage</li>
+                                <li>💳 Betaallink (indien ingeschakeld)</li>
+                                <li>🔗 Link naar sponsor portal (optioneel)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeEditModal('bericht')">Annuleren</button>
+                <button class="btn-primary" onclick="saveSection('bericht')">Opslaan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timing Modal -->
+    <div class="modal-overlay" id="modal-timing" style="display: none;">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>⏰ Verzendtiming Configureren</h3>
+                <button class="modal-close" onclick="closeEditModal('timing')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="section-description">
+                    Configureer wanneer ouders en sponsors de betalingsinformatie ontvangen.
+                </p>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-button tab-button-active" data-tab="ouders-timing" onclick="switchTimingTab('ouders')">
+                        👨‍👩‍👧‍👦 Ouders Timing
+                    </button>
+                    <button class="tab-button" data-tab="sponsors-timing" onclick="switchTimingTab('sponsors')">
+                        🏢 Sponsor Timing
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div class="tab-content-container">
+
+                    <!-- OUDERS TAB -->
+                    <div class="tab-content tab-content-active" id="tab-ouders-timing">
+                        <div class="tab-info-box">
+                            <strong>📱 Betalingsverzoek met Herinneringen</strong>
+                            <p>Ouders ontvangen een notificatie over het betalingsverzoek. Automatische herinneringen worden alleen verstuurd naar ouders die nog niet betaald hebben.</p>
+                        </div>
+
+                        <!-- Timing Choice -->
+                    <div class="timing-choice">
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="ouders-timing" value="now" checked onchange="toggleScheduledSection('ouders')">
+                                <span>Nu versturen</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="ouders-timing" value="scheduled" onchange="toggleScheduledSection('ouders')">
+                                <span>Verstuur later</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Scheduled Section (hidden by default) -->
+                    <div class="scheduled-section" id="ouders-scheduled-section" style="display: none;">
+                        <h4>📅 Geplande Verzending</h4>
+                        <div class="datetime-grid">
+                            <div class="form-group">
+                                <label for="ouders-scheduled-date">Datum</label>
+                                <input type="date" id="ouders-scheduled-date" min="" onchange="validateTiming('ouders')">
+                            </div>
+                            <div class="form-group">
+                                <label for="ouders-scheduled-time">Tijd</label>
+                                <select id="ouders-scheduled-time" onchange="validateTiming('ouders')">
+                                    <option value="">Selecteer tijd</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="validation-error" id="ouders-scheduled-error"></div>
+                    </div>
+
+                    <!-- Reminders Section -->
+                    <div class="reminders-section">
+                        <h4>🔔 Herinneringen</h4>
+                        <p class="help-text">Automatische herinneringen voor ouders die nog niet betaald hebben</p>
+
+                        <div id="ouders-reminders-container">
+                            <!-- Dynamically added reminder cards -->
+                        </div>
+
+                        <button class="btn-link" onclick="addReminder('ouders')" id="ouders-add-reminder-btn" type="button">
+                            + Herinnering toevoegen
+                        </button>
+                    </div>
+
+                        <!-- Timing Summary -->
+                        <div class="timing-summary" id="ouders-timing-summary">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- SPONSORS TAB -->
+                    <div class="tab-content" id="tab-sponsors-timing">
+                        <div class="tab-info-box">
+                            <strong>📧 Professionele Factuur met Betalingstermijn</strong>
+                            <p>Sponsors ontvangen een factuur email met de afgesproken betalingstermijn. Optioneel kunnen automatische herinneringen worden ingesteld.</p>
+                        </div>
+
+                        <!-- Timing Choice -->
+                    <div class="timing-choice">
+                        <div class="toggle-group">
+                            <label class="toggle-option">
+                                <input type="radio" name="sponsors-timing" value="now" checked onchange="toggleScheduledSection('sponsors')">
+                                <span>Nu versturen</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="radio" name="sponsors-timing" value="scheduled" onchange="toggleScheduledSection('sponsors')">
+                                <span>Verstuur later</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Scheduled Section (hidden by default) -->
+                    <div class="scheduled-section" id="sponsors-scheduled-section" style="display: none;">
+                        <h4>📅 Geplande Verzending</h4>
+                        <div class="datetime-grid">
+                            <div class="form-group">
+                                <label for="sponsors-scheduled-date">Datum</label>
+                                <input type="date" id="sponsors-scheduled-date" min="" onchange="validateTiming('sponsors')">
+                            </div>
+                            <div class="form-group">
+                                <label for="sponsors-scheduled-time">Tijd</label>
+                                <select id="sponsors-scheduled-time" onchange="validateTiming('sponsors')">
+                                    <option value="">Selecteer tijd</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="validation-error" id="sponsors-scheduled-error"></div>
+                    </div>
+
+                    <!-- Payment Terms Section (Sponsor-specific) -->
+                    <div class="payment-terms-section">
+                        <h4>💳 Betalingstermijn</h4>
+                        <div class="form-group">
+                            <label for="payment-terms">Betalen binnen</label>
+                            <select id="payment-terms" onchange="updateTimingSummary('sponsors')">
+                                <option value="14">14 dagen</option>
+                                <option value="30" selected>30 dagen</option>
+                                <option value="60">60 dagen</option>
+                                <option value="90">90 dagen</option>
+                            </select>
+                        </div>
+                        <p class="help-text">Betalingstermijn wordt vermeld op de factuur</p>
+                    </div>
+
+                    <!-- Reminders Section (Sponsors) -->
+                    <div class="reminders-section">
+                        <h4>🔔 Betalingsherinneringen</h4>
+                        <p class="help-text">Verstuur automatische herinneringen naar sponsors die nog niet hebben betaald</p>
+
+                        <div id="sponsors-reminders-container">
+                            <!-- Dynamically populated by JS -->
+                        </div>
+
+                        <button type="button" class="btn-link" onclick="addReminder('sponsors')" id="sponsors-add-reminder-btn">
+                            + Herinnering toevoegen
+                        </button>
+
+                        <div class="validation-error" id="sponsors-reminders-error"></div>
+                    </div>
+
+                        <!-- Timing Summary -->
+                        <div class="timing-summary" id="sponsors-timing-summary">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeEditModal('timing')">Annuleren</button>
+                <button class="btn-primary" onclick="saveSection('timing')">Opslaan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmation-modal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>⚠️ Laatste controle</h3>
+            </div>
+            <div class="modal-body">
+                <p>Je activeert:</p>
+                <ul id="confirmation-list">
+                    <!-- Populated dynamically -->
+                </ul>
+                <div class="warning-box">
+                    <p>⚠️ Deze actie kan niet ongedaan gemaakt worden.</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Annuleren</button>
+                <button class="btn-primary" onclick="confirmActivation()">✅ Ja, Activeer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Type-based routing MOET EERST laden -->
+    <script src="../bijdrage-activeren-checklist/bijdrage-activeren-type-router.js"></script>
+    <!-- Daarna de main script -->
+    <script src="../bijdrage-activeren-checklist/bijdrage-activeren.js"></script>
+
+    <!-- State Management Script -->
+    <script>
+        // Global state object to track form completion
+        window.activationState = {
+            product: { completed: false, data: null },
+            leerlingen: { completed: false, data: null },
+            betaler: { completed: false, data: null },
+            communicatie: { completed: false, data: null }
+        };
+
+        // Function to mark section as complete
+        function markSectionComplete(sectionName, data) {
+            window.activationState[sectionName] = {
+                completed: true,
+                data: data
+            };
+            updateChecklistUI(sectionName);
+            updateActivatieOverzicht();
+            console.log(`[STATE] Section ${sectionName} marked complete`, data);
+        }
+
+        // Function to update checklist visual indicators
+        function updateChecklistUI(sectionName) {
+            console.log('[STATE] updateChecklistUI called for:', sectionName);
+            const section = document.getElementById(`section-${sectionName}`);
+            if (!section) {
+                console.error('[STATE] Section not found:', `section-${sectionName}`);
+                return;
+            }
+
+            const statusIcon = section.querySelector('.section-status');
+            const summary = section.querySelector('.section-summary');
+            console.log('[STATE] Found elements - statusIcon:', !!statusIcon, 'summary:', !!summary);
+
+            if (window.activationState[sectionName].completed) {
+                console.log('[STATE] Section is completed, updating UI');
+                statusIcon.textContent = '✅';
+                section.classList.add('completed');
+                section.classList.remove('required');
+
+                // Update summary text
+                const data = window.activationState[sectionName].data;
+                if (sectionName === 'product' && data) {
+                    summary.textContent = data.naam || 'Product geconfigureerd';
+                } else if (sectionName === 'leerlingen' && data) {
+                    summary.textContent = `${data.count} leerlingen geselecteerd`;
+                } else if (sectionName === 'communicatie' && data) {
+                    console.log('[STATE] Updating communicatie summary:', data);
+                    summary.textContent = `${data.channel} - ${data.timing}`;
+                } else {
+                    summary.textContent = 'Voltooid';
+                }
+                console.log('[STATE] UI updated successfully');
+            }
+        }
+
+        // Function to update Activatie Overzicht panel
+        function updateActivatieOverzicht() {
+            // Product summary
+            const productCard = document.getElementById('summary-product');
+            if (productCard && window.activationState.product.completed) {
+                const data = window.activationState.product.data;
+                productCard.innerHTML = `
+                    <div class="summary-item">
+                        <strong>Type:</strong> ${getTypeLabel(data.type)}
+                    </div>
+                    <div class="summary-item">
+                        <strong>Naam:</strong> ${data.naam}
+                    </div>
+                    <div class="summary-item">
+                        <strong>Beschrijving:</strong> ${data.beschrijving || 'Geen beschrijving'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>Bedrag:</strong> €${data.bedrag}
+                    </div>
+                `;
+            }
+
+            // Leerlingen summary
+            const leerlingenCard = document.getElementById('summary-leerlingen');
+            if (leerlingenCard && window.activationState.leerlingen.completed) {
+                const data = window.activationState.leerlingen.data;
+                leerlingenCard.innerHTML = `
+                    <div class="summary-item">
+                        <strong>${data.count} leerlingen geselecteerd</strong>
+                    </div>
+                    <div class="summary-item">
+                        <small>${data.names.slice(0, 3).join(', ')}${data.names.length > 3 ? ` en ${data.names.length - 3} anderen` : ''}</small>
+                    </div>
+                `;
+            }
+
+            // Communicatie summary
+            const communicatieCard = document.getElementById('summary-communicatie');
+            if (communicatieCard && window.activationState.communicatie.completed) {
+                const data = window.activationState.communicatie.data;
+                communicatieCard.innerHTML = `
+                    <div class="summary-item">
+                        <strong>Kanaal:</strong> ${data.channel}
+                    </div>
+                    <div class="summary-item">
+                        <strong>Timing:</strong> ${data.timing}
+                    </div>
+                    <div class="summary-item">
+                        <strong>Onderwerp:</strong> ${data.subject || 'Geen onderwerp'}
+                    </div>
+                `;
+            }
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'regulier': '📚 Regulier',
+                'keuzeartikel': '🔖 Keuzeartikel',
+                'borg': '🔐 Borg',
+                'extern': '🎁 Externe Financiering'
+            };
+            return labels[type] || type;
+        }
+
+        // Handler for Activeer button
+        window.handleActiveer = function() {
+            console.log('[ACTIVEER] handleActiveer called');
+            console.log('[ACTIVEER] Current state:', window.activationState);
+
+            // Check if required sections are completed
+            if (!window.activationState.product.completed) {
+                alert('⚠️ Product moet eerst worden geconfigureerd');
+                return;
+            }
+            if (!window.activationState.leerlingen.completed) {
+                alert('⚠️ Leerlingen moeten eerst worden toegekend');
+                return;
+            }
+
+            // Show success message
+            showSuccessMessage();
+        };
+
+        window.showSuccessMessage = function() {
+            console.log('[ACTIVEER] showSuccessMessage called');
+            // Create overlay with success message
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.style.display = 'flex';
+            overlay.style.alignItems = 'center';
+            overlay.style.justifyContent = 'center';
+            overlay.style.zIndex = '10000';
+
+            overlay.innerHTML = `
+                <div class="modal" style="max-width: 500px; text-align: center;">
+                    <div class="modal-body" style="padding: var(--space-8);">
+                        <div style="font-size: 64px; margin-bottom: var(--space-4);">🎉</div>
+                        <h2 style="margin-bottom: var(--space-4); color: var(--success-color);">Gefeliciteerd! Het product is aangemaakt</h2>
+                        <p style="margin-bottom: var(--space-6); color: var(--gray-600);">
+                            Het product is geactiveerd en de communicatie wordt verstuurd volgens de ingestelde timing.
+                        </p>
+                        <button class="btn-primary" onclick="window.redirectToProductenOverzicht()" style="width: 100%;">
+                            Ga naar Producten Overzicht
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(overlay);
+        };
+
+        window.redirectToProductenOverzicht = function() {
+            console.log('[ACTIVEER] redirectToProductenOverzicht called');
+            // Send message to App Shell to navigate back to producten overview
+            if (window.parent && window.parent !== window) {
+                console.log('[WIZARD] Sending NAVIGATE_TO_FEATURE message to parent');
+                window.parent.postMessage({
+                    type: 'NAVIGATE_TO_FEATURE',
+                    feature: 'producten'
+                }, '*');
+            } else {
+                // Standalone mode - redirect normally
+                window.location.href = 'producten-dashboard.html';
+            }
+        };
+
+        window.handleAnnuleren = function() {
+            if (confirm('Weet je zeker dat je wilt annuleren? Alle ingevulde gegevens gaan verloren.')) {
+                window.redirectToProductenOverzicht();
+            }
+        };
+
+        // Navigate to previous section based on current state
+        window.goToPreviousSection = function() {
+            console.log('[ACTIVEER] goToPreviousSection called');
+            // Check what's the last completed section to go back
+            if (window.activationState.communicatie.completed) {
+                // Currently on activatie, go back to communicatie
+                showWizard();
+            } else if (window.activationState.leerlingen.completed) {
+                // Currently on communicatie/activatie, go back to leerlingen (using existing function if available)
+                if (typeof showInlinePanel === 'function') {
+                    showInlinePanel('leerlingen');
+                }
+            } else if (window.activationState.product.completed) {
+                // Currently on leerlingen, go back to product
+                if (typeof showInlinePanel === 'function') {
+                    showInlinePanel('product');
+                }
+            }
+        };
+
+        // Override finishWizard to save communicatie data and show "Voltooien" button
+        function finishCommunicatieWizard() {
+            console.log('[WIZARD] finishCommunicatieWizard called');
+
+            // Get selected channel
+            const channelRadio = document.querySelector('input[name="ouders-channel"]:checked');
+            const channel = channelRadio ? channelRadio.value : 'email';
+            console.log('[WIZARD] Selected channel:', channel);
+
+            // Get timing
+            const timingRadio = document.querySelector('input[name="wizard-ouders-timing"]:checked');
+            const timing = timingRadio && timingRadio.value === 'scheduled' ? 'Later versturen' : 'Nu versturen';
+            console.log('[WIZARD] Selected timing:', timing);
+
+            // Get subject
+            const subject = document.getElementById('wizard-ouders-subject')?.value || 'Nieuw Product';
+            console.log('[WIZARD] Subject:', subject);
+
+            // Mark communicatie as complete
+            console.log('[WIZARD] Calling markSectionComplete for communicatie');
+            markSectionComplete('communicatie', {
+                channel: getChannelLabel(channel),
+                timing: timing,
+                subject: subject
+            });
+
+            // Close wizard modal
+            const wizardModal = document.getElementById('modal-wizard');
+            if (wizardModal) {
+                wizardModal.style.display = 'none';
+            }
+
+            // Navigate to Activatie Overzicht
+            console.log('[WIZARD] Navigating to Activatie Overzicht');
+            renderActivatiePanel();
+        }
+
+        function getChannelLabel(channel) {
+            const labels = {
+                'email': '📧 Email',
+                'whatsapp': '💬 WhatsApp',
+                'sms': '📱 SMS'
+            };
+            return labels[channel] || channel;
+        }
+
+        function renderActivatiePanel() {
+            const inlinePanelArea = document.querySelector('.inline-panel-area');
+            if (!inlinePanelArea) return;
+
+            // Hide placeholder
+            const placeholder = document.querySelector('.inline-panel-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Set active section
+            document.querySelectorAll('.checklist-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('section-activatie').classList.add('active');
+
+            // Render activatie panel dynamically
+            inlinePanelArea.innerHTML = `
+                <div class="inline-panel active" id="panel-activatie">
+                    <div class="inline-panel-header">
+                        <h2>📊 Activatie Overzicht</h2>
+                        <p class="section-description">Controleer alle instellingen voordat je activeert</p>
+                    </div>
+
+                    <div class="inline-panel-body">
+                        <!-- Product Samenvatting -->
+                        <div class="summary-section">
+                            <h3>📚 Product</h3>
+                            <div class="summary-card" id="summary-product">
+                                <p class="text-muted">Nog niet geconfigureerd</p>
+                            </div>
+                        </div>
+
+                        <!-- Leerlingen Samenvatting -->
+                        <div class="summary-section">
+                            <h3>👥 Leerlingen</h3>
+                            <div class="summary-card" id="summary-leerlingen">
+                                <p class="text-muted">Nog niet geconfigureerd</p>
+                            </div>
+                        </div>
+
+                        <!-- Betaler Samenvatting -->
+                        <div class="summary-section">
+                            <h3>💳 Betaler</h3>
+                            <div class="summary-card" id="summary-betaler">
+                                <p class="text-muted">Automatisch - ouders betalen via GeefMee</p>
+                            </div>
+                        </div>
+
+                        <!-- Communicatie Samenvatting -->
+                        <div class="summary-section">
+                            <h3>📬 Communicatie & Verzending</h3>
+                            <div class="summary-card" id="summary-communicatie">
+                                <p class="text-muted">Optioneel - nog niet geconfigureerd</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inline-panel-footer">
+                        <div class="footer-actions" style="display: flex; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; gap: var(--space-3);">
+                                <button class="btn-secondary" onclick="window.handleAnnuleren()">Annuleren</button>
+                                <button class="btn-secondary" onclick="window.goToPreviousSection()">← Vorige</button>
+                            </div>
+                            <button class="btn-primary" id="btn-activeer" onclick="window.handleActiveer()">✅ Activeer</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Update summaries with current state
+            updateActivatieOverzicht();
+        }
+    </script>
+
+    <!-- Product Integration Override -->
+    <script>
+        // Store original functions before overriding
+        const originalShowInlinePanel = window.showInlinePanel;
+        let originalShowWizard = null;
+
+        window.showInlinePanel = function(sectionId) {
+            if (sectionId === 'product') {
+                renderProductPanel();
+            } else if (sectionId === 'leerlingen') {
+                renderLeerlingenPanel();
+            } else if (sectionId === 'betaler') {
+                renderBetalerPanel();
+            } else if (sectionId === 'activatie') {
+                renderActivatiePanel();
+            } else if (typeof originalShowInlinePanel === 'function') {
+                originalShowInlinePanel(sectionId);
+            }
+        };
+
+        function renderProductPanel() {
+            const inlinePanelArea = document.querySelector('.inline-panel-area');
+            if (!inlinePanelArea) return;
+
+            // Hide placeholder
+            const placeholder = document.querySelector('.inline-panel-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Set active section
+            document.querySelectorAll('.checklist-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const productSection = document.getElementById('section-product');
+            if (productSection) productSection.classList.add('active');
+
+            // Load product wizard in iframe
+            inlinePanelArea.innerHTML = `
+                <div class="inline-panel active" id="panel-product">
+                    <iframe
+                        src="../bijdrage-aanmaken/current/bijdrage-requirements-modular.html"
+                        style="width: 100%; min-height: 100vh; border: none; display: block;"
+                        frameborder="0"
+                    ></iframe>
+                </div>
+            `;
+        }
+
+        function renderLeerlingenPanel() {
+            const inlinePanelArea = document.querySelector('.inline-panel-area');
+            if (!inlinePanelArea) return;
+
+            // Hide placeholder
+            const placeholder = document.querySelector('.inline-panel-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Set active section
+            document.querySelectorAll('.checklist-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('section-leerlingen').classList.add('active');
+
+            // Sample student data
+            const students = [
+                { id: 1, naam: 'Emma de Vries', klas: 'HAVO 5A', vak: 'Engels', schooljaar: '5' },
+                { id: 2, naam: 'Lucas van Dam', klas: 'HAVO 5A', vak: 'Engels', schooljaar: '5' },
+                { id: 3, naam: 'Sophie Bakker', klas: 'HAVO 5B', vak: 'Engels', schooljaar: '5' },
+                { id: 4, naam: 'Noah Jansen', klas: 'VWO 5C', vak: 'Engels', schooljaar: '5' },
+                { id: 5, naam: 'Lotte Visser', klas: 'HAVO 5A', vak: 'Wiskunde', schooljaar: '5' },
+                { id: 6, naam: 'Finn Mulder', klas: 'HAVO 5B', vak: 'Wiskunde', schooljaar: '5' },
+                { id: 7, naam: 'Isa de Jong', klas: 'VWO 5C', vak: 'Geschiedenis', schooljaar: '5' },
+                { id: 8, naam: 'Sam Peters', klas: 'HAVO 5A', vak: 'Biologie', schooljaar: '5' }
+            ];
+
+            // Create leerlingen selection panel
+            inlinePanelArea.innerHTML = `
+                <div class="inline-panel active" id="panel-leerlingen">
+                    <div class="inline-panel-header">
+                        <h2>👥 Leerlingen Selecteren</h2>
+                        <p class="section-description">Selecteer welke leerlingen dit product ontvangen</p>
+                    </div>
+
+                    <div class="inline-panel-body">
+                        <!-- Bulk Actions -->
+                        <div class="bulk-actions" style="margin-bottom: var(--space-4);">
+                            <button type="button" class="btn-link" onclick="selectAllStudents()">Alles selecteren</button>
+                            <button type="button" class="btn-link" onclick="deselectAllStudents()">Alles deselecteren</button>
+                        </div>
+
+                        <!-- Students Table -->
+                        <div class="table-container">
+                            <table class="leerlingen-table">
+                                <thead>
+                                    <tr>
+                                        <th width="40"></th>
+                                        <th>Naam</th>
+                                        <th>Klas</th>
+                                        <th>Vak</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-tbody">
+                                    ${students.map(student => `
+                                        <tr>
+                                            <td>
+                                                <input type="checkbox" class="student-checkbox" data-student-id="${student.id}" data-student-name="${student.naam}" onchange="updateStudentCount()">
+                                            </td>
+                                            <td>${student.naam}</td>
+                                            <td>${student.klas}</td>
+                                            <td>${student.vak}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="footer-counter" style="margin-top: var(--space-4);">
+                            <strong id="student-count">0</strong> leerlingen geselecteerd
+                        </div>
+                    </div>
+
+                    <div class="inline-panel-footer">
+                        <div class="footer-actions" style="display: flex; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; gap: var(--space-3);">
+                                <button class="btn-secondary" onclick="handleAnnuleren()">Annuleren</button>
+                                <button class="btn-secondary" onclick="showInlinePanel('product')">← Vorige</button>
+                            </div>
+                            <button class="btn-primary" onclick="saveLeerlingen()">Volgende →</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAllStudents() {
+            document.querySelectorAll('.student-checkbox').forEach(cb => {
+                cb.checked = true;
+            });
+            updateStudentCount();
+        }
+
+        function deselectAllStudents() {
+            document.querySelectorAll('.student-checkbox').forEach(cb => {
+                cb.checked = false;
+            });
+            updateStudentCount();
+        }
+
+        function updateStudentCount() {
+            const count = document.querySelectorAll('.student-checkbox:checked').length;
+            const counterEl = document.getElementById('student-count');
+            if (counterEl) {
+                counterEl.textContent = count;
+            }
+        }
+
+        function saveLeerlingen() {
+            const selectedCheckboxes = document.querySelectorAll('.student-checkbox:checked');
+            if (selectedCheckboxes.length === 0) {
+                alert('⚠️ Selecteer minimaal één leerling');
+                return;
+            }
+
+            const selectedNames = Array.from(selectedCheckboxes).map(cb => cb.dataset.studentName);
+
+            // Mark section complete
+            markSectionComplete('leerlingen', {
+                count: selectedCheckboxes.length,
+                names: selectedNames
+            });
+
+            // Auto-navigate to next section - Betaler
+            showInlinePanel('betaler');
+        }
+
+        function renderBetalerPanel() {
+            const inlinePanelArea = document.querySelector('.inline-panel-area');
+            if (!inlinePanelArea) return;
+
+            // Hide placeholder
+            const placeholder = document.querySelector('.inline-panel-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Set active section
+            document.querySelectorAll('.checklist-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('section-betaler').classList.add('active');
+
+            // Check if externe financiering is selected
+            const isExterneFinanciering = window.productFormData && window.productFormData['type-bijdrage'] === 'extern';
+            console.log('[BETALER] Product type:', window.productFormData?.['type-bijdrage'], 'Is externe financiering:', isExterneFinanciering);
+
+            // Create betaler panel - different content based on product type
+            if (isExterneFinanciering) {
+                // SPONSOR BETALING voor externe financiering
+                inlinePanelArea.innerHTML = `
+                    <div class="inline-panel active" id="panel-betaler">
+                        <div class="inline-panel-header">
+                            <h2>💳 Betaler Configureren</h2>
+                            <p class="section-description">Selecteer sponsor/stichting die dit product betaalt</p>
+                        </div>
+
+                        <div class="inline-panel-body">
+                            <div class="tab-info-box">
+                                <strong>🏢 Betaling door Sponsor/Stichting</strong>
+                                <p>Externe sponsor of stichting betaalt voor de leerlingen. Er wordt geen betaalverzoek naar ouders gestuurd.</p>
+                            </div>
+
+                            <!-- Sponsor Selectie -->
+                            <div style="margin-top: var(--space-6);">
+                                <h3 style="margin-bottom: var(--space-4); font-size: var(--font-size-lg);">Selecteer Sponsor</h3>
+
+                                <div class="search-box" style="margin-bottom: var(--space-4);">
+                                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <input type="text" id="sponsor-search-input" placeholder="Zoek sponsor..." oninput="filterSponsors()">
+                                </div>
+
+                                <!-- Sponsors List -->
+                                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                                    <table class="leerlingen-table">
+                                        <thead>
+                                            <tr>
+                                                <th width="40"></th>
+                                                <th>Sponsornaam</th>
+                                                <th>Contactpersoon</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sponsors-tbody">
+                                            <!-- Will be populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="footer-counter" style="margin-top: var(--space-4);">
+                                    <strong id="sponsor-count">0</strong> sponsor(s) geselecteerd
+                                </div>
+                            </div>
+
+                            <!-- Selected Sponsor Summary -->
+                            <div id="selected-sponsor-summary" style="display: none; margin-top: var(--space-6); padding: var(--space-4); background: var(--green-50, #f0fdf4); border-radius: var(--radius-md); border: 1px solid var(--green-200, #bbf7d0);">
+                                <div style="display: flex; align-items: center; gap: var(--space-3);">
+                                    <span style="font-size: 24px;">✅</span>
+                                    <div>
+                                        <strong id="selected-sponsor-name" style="color: var(--green-800, #166534);"></strong>
+                                        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--green-700, #15803d);" id="selected-sponsor-contact"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inline-panel-footer">
+                            <div class="footer-actions" style="display: flex; justify-content: space-between; width: 100%;">
+                                <div style="display: flex; gap: var(--space-3);">
+                                    <button class="btn-secondary" onclick="handleAnnuleren()">Annuleren</button>
+                                    <button class="btn-secondary" onclick="showInlinePanel('leerlingen')">← Vorige</button>
+                                </div>
+                                <button class="btn-primary" id="btn-save-sponsor" onclick="saveBetaler()" disabled>Volgende →</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Populate sponsors table
+                setTimeout(() => {
+                    renderSponsorsTable();
+                }, 100);
+            } else {
+                // OUDERS BETALING voor regulier/keuzeartikel/borg
+                inlinePanelArea.innerHTML = `
+                    <div class="inline-panel active" id="panel-betaler">
+                        <div class="inline-panel-header">
+                            <h2>💳 Betaler Configureren</h2>
+                            <p class="section-description">Configureer wie het product betaalt</p>
+                        </div>
+
+                        <div class="inline-panel-body">
+                            <div class="tab-info-box">
+                                <strong>👨‍👩‍👧‍👦 Betaling door Ouders</strong>
+                                <p>Ouders betalen via GeefMee volgens het ingestelde bedrag bij het product</p>
+                            </div>
+
+                            <div class="summary-card" style="margin-top: var(--space-4);">
+                                <div class="summary-item">
+                                    <strong>Betalingsmethode:</strong> Ouders via GeefMee
+                                </div>
+                                <div class="summary-item">
+                                    <strong>Bedrag per leerling:</strong> €${window.productFormData?.bedrag || '0.00'}
+                                </div>
+                                <div class="summary-item">
+                                    <strong>Betaalopties:</strong> Direct betalen of Termijnplan aanvragen
+                                </div>
+                            </div>
+
+                            <div style="margin-top: var(--space-6); padding: var(--space-4); background: var(--blue-50); border-radius: var(--radius-md); border: 1px solid var(--blue-200);">
+                                <p style="margin: 0; color: var(--blue-800);">
+                                    💡 <strong>Tip:</strong> Deze instellingen zijn automatisch geconfigureerd op basis van het gekozen product type
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="inline-panel-footer">
+                            <div class="footer-actions" style="display: flex; justify-content: space-between; width: 100%;">
+                                <div style="display: flex; gap: var(--space-3);">
+                                    <button class="btn-secondary" onclick="handleAnnuleren()">Annuleren</button>
+                                    <button class="btn-secondary" onclick="showInlinePanel('leerlingen')">← Vorige</button>
+                                </div>
+                                <button class="btn-primary" onclick="saveBetaler()">Volgende →</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Sample sponsor data
+        const mockSponsors = [
+            { id: 1, naam: 'Rabobank Rotterdam', contactpersoon: 'Jan de Vries', email: 'j.devries@rabobank.nl', status: 'Actief' },
+            { id: 2, naam: 'Albert Heijn Sponsoring', contactpersoon: 'Maria Jansen', email: 'm.jansen@ah.nl', status: 'Actief' },
+            { id: 3, naam: 'Gemeente Rotterdam', contactpersoon: 'Peter Bakker', email: 'p.bakker@rotterdam.nl', status: 'Actief' },
+            { id: 4, naam: 'KPN Foundation', contactpersoon: 'Lisa Vermeulen', email: 'l.vermeulen@kpn.com', status: 'Actief' },
+            { id: 5, naam: 'Stichting Sport voor Iedereen', contactpersoon: 'Tom Smit', email: 't.smit@sportvooriedereen.nl', status: 'Lead' }
+        ];
+
+        // Store selected sponsor
+        window.selectedSponsor = null;
+
+        function renderSponsorsTable() {
+            const tbody = document.getElementById('sponsors-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = mockSponsors.map(sponsor => `
+                <tr data-sponsor-id="${sponsor.id}">
+                    <td>
+                        <input type="radio"
+                            name="sponsor-selection"
+                            class="sponsor-radio"
+                            data-sponsor-id="${sponsor.id}"
+                            data-sponsor-name="${sponsor.naam}"
+                            data-sponsor-contact="${sponsor.contactpersoon}"
+                            data-sponsor-email="${sponsor.email}"
+                            onchange="selectSponsor(${sponsor.id})">
+                    </td>
+                    <td><strong>${sponsor.naam}</strong></td>
+                    <td>${sponsor.contactpersoon}</td>
+                    <td>
+                        <span class="status-badge ${sponsor.status === 'Actief' ? 'status-active' : 'status-lead'}">
+                            ${sponsor.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function selectSponsor(sponsorId) {
+            const radio = document.querySelector(`.sponsor-radio[data-sponsor-id="${sponsorId}"]`);
+            if (!radio) return;
+
+            // Store selected sponsor
+            window.selectedSponsor = {
+                id: sponsorId,
+                naam: radio.dataset.sponsorName,
+                contactpersoon: radio.dataset.sponsorContact,
+                email: radio.dataset.sponsorEmail
+            };
+
+            // Update UI
+            const countEl = document.getElementById('sponsor-count');
+            if (countEl) countEl.textContent = '1';
+
+            const saveBtn = document.getElementById('btn-save-sponsor');
+            if (saveBtn) saveBtn.disabled = false;
+
+            // Show summary
+            const summary = document.getElementById('selected-sponsor-summary');
+            const nameEl = document.getElementById('selected-sponsor-name');
+            const contactEl = document.getElementById('selected-sponsor-contact');
+
+            if (summary && nameEl && contactEl) {
+                summary.style.display = 'block';
+                nameEl.textContent = window.selectedSponsor.naam;
+                contactEl.textContent = `${window.selectedSponsor.contactpersoon} (${window.selectedSponsor.email})`;
+            }
+
+            console.log('[SPONSOR] Selected sponsor:', window.selectedSponsor);
+        }
+
+        function filterSponsors() {
+            const searchInput = document.getElementById('sponsor-search-input');
+            if (!searchInput) return;
+
+            const searchTerm = searchInput.value.toLowerCase();
+            const rows = document.querySelectorAll('#sponsors-tbody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        function saveBetaler() {
+            // Check if externe financiering is selected
+            const isExterneFinanciering = window.productFormData && window.productFormData['type-bijdrage'] === 'extern';
+
+            if (isExterneFinanciering) {
+                // Validate sponsor selection
+                if (!window.selectedSponsor) {
+                    alert('⚠️ Selecteer eerst een sponsor');
+                    return;
+                }
+
+                // Mark betaler as complete with sponsor payment
+                markSectionComplete('betaler', {
+                    type: 'sponsor',
+                    method: 'Externe Financiering',
+                    bedrag: window.productFormData?.bedrag || '0.00',
+                    sponsor: window.selectedSponsor
+                });
+            } else {
+                // Mark betaler as complete with ouders payment
+                markSectionComplete('betaler', {
+                    type: 'ouders',
+                    method: 'GeefMee',
+                    bedrag: window.productFormData?.bedrag || '0.00'
+                });
+            }
+
+            // Navigate to communicatie wizard
+            showWizard();
+        }
+
+        // Auto-open Product section when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for original scripts to load
+            setTimeout(function() {
+                renderProductPanel();
+
+                // Store and override showWizard to inject our finish handler
+                if (typeof window.showWizard === 'function') {
+                    originalShowWizard = window.showWizard;
+                    window.showWizard = function() {
+                        console.log('[WIZARD] Opening communicatie wizard with custom navigation');
+                        // Call original showWizard
+                        originalShowWizard();
+
+                        // PROPER INTEGRATION: Intercept wizardNextStep function instead of replacing buttons
+                        setTimeout(function() {
+                            console.log('[WIZARD] Intercepting wizardNextStep function');
+
+                            // Wait for wizardNextStep to be defined
+                            let attempts = 0;
+                            const maxAttempts = 20;
+
+                            const interceptor = setInterval(function() {
+                                attempts++;
+
+                                if (typeof window.wizardNextStep === 'function' && !window.wizardNextStep._intercepted) {
+                                    console.log('[WIZARD] Found wizardNextStep, wrapping it');
+
+                                    // Store the original function
+                                    const originalWizardNextStep = window.wizardNextStep;
+
+                                    // Replace with our wrapper
+                                    window.wizardNextStep = function() {
+                                        console.log('[WIZARD] wizardNextStep wrapper called');
+
+                                        // FIRST check if we're currently at step 3 (last step)
+                                        const activeStepBefore = document.querySelector('.wizard-step.wizard-step-active');
+                                        const stepNumberBefore = activeStepBefore ? parseInt(activeStepBefore.dataset.step) : 1;
+
+                                        console.log('[WIZARD] Current step before calling original:', stepNumberBefore);
+
+                                        // If we're at step 3, DON'T call the original - instead finish the wizard
+                                        if (stepNumberBefore === 3) {
+                                            console.log('[WIZARD] At step 3 - finishing wizard instead of navigating');
+                                            finishCommunicatieWizard();
+                                            return;
+                                        }
+
+                                        // Otherwise, call the original function to let it do navigation
+                                        originalWizardNextStep();
+
+                                        // After navigation completes, ensure buttons are in correct state
+                                        setTimeout(function() {
+                                            const activeStep = document.querySelector('.wizard-step.wizard-step-active');
+                                            const stepNumber = activeStep ? parseInt(activeStep.dataset.step) : 1;
+
+                                            console.log('[WIZARD] After navigation, we are at step:', stepNumber);
+
+                                            // Always hide the finish button and show next button
+                                            const finishBtn = document.getElementById('wizard-finish');
+                                            const nextBtn = document.getElementById('wizard-next');
+
+                                            if (finishBtn) {
+                                                finishBtn.style.display = 'none';
+                                            }
+                                            if (nextBtn) {
+                                                nextBtn.style.display = 'inline-block';
+                                                nextBtn.textContent = 'Volgende →';
+                                            }
+                                        }, 50);
+                                    };
+
+                                    // Mark as intercepted
+                                    window.wizardNextStep._intercepted = true;
+
+                                    console.log('[WIZARD] wizardNextStep successfully intercepted');
+                                    clearInterval(interceptor);
+                                } else if (attempts >= maxAttempts) {
+                                    console.error('[WIZARD] Failed to find wizardNextStep after', maxAttempts, 'attempts');
+                                    clearInterval(interceptor);
+                                }
+                            }, 200);
+
+                            // ALSO: Override the finish button to call our custom finish function
+                            setTimeout(function() {
+                                const finishBtn = document.getElementById('wizard-finish');
+                                if (finishBtn) {
+                                    console.log('[WIZARD] Overriding finish button onclick');
+                                    finishBtn.onclick = function(e) {
+                                        e.preventDefault();
+                                        console.log('[WIZARD] Finish button clicked - calling finishCommunicatieWizard');
+                                        finishCommunicatieWizard();
+                                    };
+
+                                    // Hide it initially
+                                    finishBtn.style.display = 'none';
+                                }
+                            }, 500);
+
+                            // Use MutationObserver to keep buttons in correct state
+                            setTimeout(function() {
+                                const observer = new MutationObserver(function(mutations) {
+                                    const finishBtn = document.getElementById('wizard-finish');
+                                    const nextBtn = document.getElementById('wizard-next');
+
+                                    if (finishBtn && finishBtn.style.display !== 'none') {
+                                        console.log('[WIZARD] Detected finish button shown, hiding it');
+                                        finishBtn.style.display = 'none';
+                                    }
+                                    if (nextBtn && nextBtn.style.display === 'none') {
+                                        console.log('[WIZARD] Detected next button hidden, showing it');
+                                        nextBtn.style.display = 'inline-block';
+                                    }
+                                });
+
+                                const wizardModal = document.getElementById('modal-wizard');
+                                if (wizardModal) {
+                                    observer.observe(wizardModal, {
+                                        attributes: true,
+                                        attributeFilter: ['style'],
+                                        subtree: true,
+                                        childList: false
+                                    });
+                                    console.log('[WIZARD] MutationObserver installed');
+                                }
+                            }, 1000);
+
+                        }, 200);
+                    };
+                }
+            }, 100);
+        });
+
+        // Listen for messages from Product iframe (bijdrage-requirements-modular.html)
+        window.addEventListener('message', function(event) {
+            console.log('[WIZARD] Received message:', event.data);
+
+            if (event.data.type === 'NAVIGATE_TO_NEXT_SECTION') {
+                console.log('[WIZARD] Product completed, navigating to:', event.data.to);
+
+                // Store form data if provided
+                if (event.data.formData) {
+                    // Store in global variable
+                    window.productFormData = event.data.formData;
+                    console.log('[WIZARD] Stored product form data:', window.productFormData);
+
+                    // Mark product as complete
+                    markSectionComplete('product', {
+                        type: event.data.formData['type-bijdrage'] || 'regulier',
+                        naam: event.data.formData['naam-bijdrage'] || 'Nieuw Product',
+                        beschrijving: event.data.formData['beschrijving'] || '',
+                        bedrag: event.data.formData['bedrag'] || '0.00'
+                    });
+
+                    // Log if externe financiering
+                    if (window.productFormData['type-bijdrage'] === 'extern') {
+                        console.log('[WIZARD] ✅ External financing detected!');
+                    }
+                }
+
+                // Product is done, move to next section (Leerlingen)
+                if (event.data.to === 'leerlingen') {
+                    // Close Product panel and show Leerlingen
+                    if (typeof window.showInlinePanel === 'function') {
+                        window.showInlinePanel('leerlingen');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

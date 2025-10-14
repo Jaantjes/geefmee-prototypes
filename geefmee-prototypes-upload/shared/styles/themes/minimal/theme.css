@@ -1,0 +1,213 @@
+/* Minimal Theme - Clean & Modern */
+/* Override variables for minimal, clean look */
+
+:root {
+    /* Minimal Colors - Reduced palette */
+    --primary-color: #111827;        /* Near black */
+    --primary-hover: #374151;       /* Dark gray */
+    --secondary-color: #6b7280;     /* Medium gray */
+    --success-color: #059669;       /* Single accent green */
+    --warning-color: #d97706;       /* Single accent orange */
+    --error-color: #dc2626;         /* Single accent red */
+
+    /* Minimal Grays - Extended range */
+    --gray-25: #fcfcfc;
+    --gray-75: #f1f1f1;
+
+    /* Minimal Typography */
+    --font-family: 'Inter', system-ui, sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    /* Minimal Spacing - Generous whitespace */
+    --border-radius: 8px;           /* Subtle rounded corners */
+
+    /* Minimal Shadows - Very subtle */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Minimal Button Styling */
+.btn-primary {
+    background: var(--primary-color);
+    border: none;
+    font-weight: var(--font-weight-medium);
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+    font-weight: var(--font-weight-medium);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+}
+
+/* Minimal Headers */
+.header {
+    background: white;
+    border: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--gray-100);
+    border-radius: 0;
+    padding: var(--space-8) var(--space-6);
+}
+
+.header h1 {
+    color: var(--primary-color);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.025em;
+}
+
+.header p {
+    color: var(--gray-600);
+    font-weight: var(--font-weight-normal);
+}
+
+/* Minimal Form Sections */
+.bijdrage-form {
+    box-shadow: none;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--border-radius);
+}
+
+.form-section {
+    padding: var(--space-8) var(--space-6);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.form-section h2 {
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--primary-color);
+    font-weight: var(--font-weight-semibold);
+    padding-bottom: var(--space-4);
+}
+
+/* Minimal Wizard Steps */
+.wizard-steps {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.step-number {
+    border: 1px solid var(--gray-200);
+    background: white;
+    font-weight: var(--font-weight-medium);
+}
+
+.step.active .step-number {
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: white;
+}
+
+.step:not(.active) .step-number {
+    background: white;
+    color: var(--gray-500);
+    border: 1px solid var(--gray-200);
+}
+
+/* Minimal Form Elements */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    border: 1px solid var(--gray-200);
+    background: white;
+    font-weight: var(--font-weight-normal);
+    transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+/* Minimal Toggle Options */
+.toggle-group {
+    gap: var(--space-2);
+}
+
+.toggle-option {
+    border: 1px solid var(--gray-200);
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.toggle-option:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-25);
+}
+
+.toggle-option input[type="radio"]:checked + span {
+    color: var(--primary-color);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Minimal Cards */
+.card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    box-shadow: none;
+    border-radius: var(--border-radius);
+}
+
+/* Minimal Section Descriptions */
+.section-description {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-left: 3px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    color: var(--gray-600);
+}
+
+/* Minimal Labels */
+.section-label {
+    color: var(--primary-color);
+    font-weight: var(--font-weight-semibold);
+}
+
+label {
+    color: var(--gray-700);
+    font-weight: var(--font-weight-medium);
+}
+
+.field-hint {
+    color: var(--gray-500);
+    font-weight: var(--font-weight-normal);
+}
+
+/* Minimal Step Navigation */
+.step-navigation {
+    background: var(--gray-25);
+    border-top: 1px solid var(--gray-100);
+}
+
+/* Remove unnecessary visual noise */
+.btn-add-option,
+.btn-add-metadata {
+    border-style: solid;
+    border-color: var(--gray-200);
+    background: var(--gray-25);
+}
+
+.btn-add-option:hover,
+.btn-add-metadata:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+}

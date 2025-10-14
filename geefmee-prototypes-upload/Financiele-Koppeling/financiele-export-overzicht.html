@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financieel Export Overzicht - GeefMee</title>
+
+    <!-- CSS Load Order -->
+    <link rel="stylesheet" href="../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../shared/styles/base/components.css">
+    <link rel="stylesheet" href="../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../shared/styles/components/bulk-actions-bar.css">
+    <link rel="stylesheet" href="../shared/styles/components/date-range-filter.css">
+
+    <!-- Filter Layout CSS -->
+    <link rel="stylesheet" href="../Bijdrage-Overzicht/current/bijdrage-overzicht-filters.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="financiele-export-overzicht.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Financieel Export Overzicht</h1>
+                <p>Overzicht van alle financiële transacties voor export</p>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="additional-filters">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Zoek product" aria-label="Zoek producten">
+                </div>
+                <div class="spacer"></div>
+                <div class="form-group" style="margin: 0;">
+                    <select id="filter-type-bijdrage" aria-label="Filter op type bijdrage">
+                        <option value="">Type</option>
+                        <option value="regulier">✓ Regulier</option>
+                        <option value="keuzeartikel">☐ Keuzeactiviteit</option>
+                        <option value="borg">🔐 Borg</option>
+                        <option value="extern">💰 Externe Financiering</option>
+                    </select>
+                </div>
+                <div class="spacer"></div>
+                <div class="date-range-filter">
+                    <button class="date-range-trigger" id="date-range-trigger" type="button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M6.66667 1.66666V4.99999M13.3333 1.66666V4.99999M2.5 8.33332H17.5M4.16667 3.33332H15.8333C16.7538 3.33332 17.5 4.07952 17.5 4.99999V16.6667C17.5 17.5871 16.7538 18.3333 15.8333 18.3333H4.16667C3.24619 18.3333 2.5 17.5871 2.5 16.6667V4.99999C2.5 4.07952 3.24619 3.33332 4.16667 3.33332Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span id="date-range-text">Datum</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Actions Bar -->
+        <div class="bulk-actions-bar" id="bulk-actions-bar" style="display: none;">
+            <div class="bulk-actions-content">
+                <div class="bulk-selection-info">
+                    <div class="bulk-selection-count">
+                        <strong id="selected-count">0</strong> bijdragen geselecteerd
+                    </div>
+                </div>
+                <div class="bulk-actions-buttons">
+                    <div class="actions-dropdown" id="bulk-actions-dropdown">
+                        <button class="actions-toggle" aria-label="Bulk acties">
+                            <span class="toggle-text">Bulk Acties</span>
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <div class="actions-menu" role="menu" id="bulk-actions-menu">
+                            <!-- Populated by initializeBulkActions() -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container" id="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 48px;">
+                            <label class="table-checkbox-label">
+                                <input type="checkbox" id="select-all-checkbox" aria-label="Selecteer alle bijdragen">
+                            </label>
+                        </th>
+                        <th>Type</th>
+                        <th>Product</th>
+                        <th>Rekening</th>
+                        <th>Kostenplaats</th>
+                        <th>Kostendrager</th>
+                        <th style="text-align: center; width: 120px;">Acties</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Data populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="table-container" id="empty-state" style="display: none;">
+            <div class="empty-state">
+                <div class="empty-state-icon">💰</div>
+                <h3>Geen transacties gevonden</h3>
+                <p>Er zijn geen transacties die voldoen aan je filters.</p>
+                <button class="btn-primary" id="btn-reset-filters">Reset filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Modal -->
+    <div class="date-range-modal" id="date-range-modal">
+        <div class="date-range-content">
+            <div class="date-range-header">
+                <h3>Date Range</h3>
+            </div>
+            <div class="date-range-body">
+                <div class="date-quick-selects">
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Schooljaren</span>
+                        <button class="quick-select-btn" data-range="schooljaar-2024-2025">2024-2025</button>
+                        <button class="quick-select-btn" data-range="schooljaar-2025-2026">2025-2026</button>
+                    </div>
+                    <div class="quick-select-section">
+                        <span class="quick-select-heading">Relatieve perioden</span>
+                        <button class="quick-select-btn" data-range="last7">Last 7 days</button>
+                        <button class="quick-select-btn" data-range="last30">Last 30 days</button>
+                        <button class="quick-select-btn" data-range="thisMonth">This month</button>
+                        <button class="quick-select-btn" data-range="thisYear">This year</button>
+                    </div>
+                </div>
+                <div class="date-inputs-section">
+                    <div class="date-input-group">
+                        <label for="modal-start-date">Start date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-start-date">
+                            <button class="clear-date-btn" id="clear-start-date" type="button">Clear</button>
+                        </div>
+                    </div>
+                    <div class="date-input-group">
+                        <label for="modal-end-date">End date</label>
+                        <div class="date-input-with-clear">
+                            <input type="date" id="modal-end-date">
+                            <button class="clear-date-btn" id="clear-end-date" type="button">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-range-actions">
+                <button class="btn-secondary" id="clear-date-range">Clear</button>
+                <div class="date-range-actions-right">
+                    <button class="btn-secondary" id="cancel-date-range">Cancel</button>
+                    <button class="btn-primary" id="apply-date-range">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../shared/scripts/date-range-filter.js"></script>
+    <script src="financiele-export-overzicht.js"></script>
+</body>
+</html>

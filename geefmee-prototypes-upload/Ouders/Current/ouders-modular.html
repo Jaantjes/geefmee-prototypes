@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ouders - GeefMee</title>
+
+    <!-- Modular CSS Structure - 100% Shared Components -->
+    <link rel="stylesheet" href="../../shared/styles/base/variables.css">
+    <link rel="stylesheet" href="../../shared/styles/base/layout.css">
+    <link rel="stylesheet" href="../../shared/styles/base/components.css">
+
+    <!-- Feature-specific Components -->
+    <link rel="stylesheet" href="../../shared/styles/components/actions-dropdown.css">
+    <link rel="stylesheet" href="../../shared/styles/components/bulk-actions-bar.css">
+
+    <!-- Feature-specific CSS -->
+    <link rel="stylesheet" href="ouders-modular.css">
+
+    <!-- Theme CSS (dynamically loaded) -->
+    <link id="theme-css" rel="stylesheet" href="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></script>
+</head>
+<body>
+    <!-- ============================================
+         VIEW 1: OUDERS OVERZICHT
+         Lines: ~100-250
+         ============================================ -->
+    <div class="view-panel active" id="view-overzicht">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title-section">
+                    <h1>Ouders Overzicht</h1>
+                    <p>Centraal overzicht van alle ouders met hun kinderen en betalingen</p>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <!-- Unified Search Bar -->
+                <div class="unified-search-section">
+                    <div class="unified-search-box">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M9.16667 15.8333C12.8486 15.8333 15.8333 12.8486 15.8333 9.16667C15.8333 5.48477 12.8486 2.5 9.16667 2.5C5.48477 2.5 2.5 5.48477 2.5 9.16667C2.5 12.8486 5.48477 15.8333 9.16667 15.8333Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17.5 17.5L13.875 13.875" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text"
+                               id="unified-search-input"
+                               placeholder="Zoek op ouder naam, email of telefoonnummer..."
+                               aria-label="Zoek ouders"
+                               autocomplete="off">
+                        <button class="clear-search-btn" id="clear-search-btn" type="button" aria-label="Wis zoekopdracht" style="display: none;">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="unified-search-results" id="unified-search-results"></div>
+                </div>
+            </div>
+
+            <!-- Bulk Actions Bar -->
+            <div class="bulk-actions-bar" id="bulk-actions-bar" style="display: none;">
+                <div class="bulk-actions-content">
+                    <div class="bulk-selection-info">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.6666 5L7.49998 14.1667L3.33331 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="bulk-selection-count">
+                            <strong id="selected-count">0</strong> ouders geselecteerd
+                        </div>
+                    </div>
+                    <div class="bulk-actions-buttons">
+                        <button class="bulk-action-btn" onclick="alert('Bulk actie: Nog in te vullen')">
+                            Bulk acties
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="btn-secondary" id="btn-clear-selection" onclick="clearAllSelections()">
+                            Wis selectie
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-container" id="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 48px;">
+                                <label class="table-checkbox-label">
+                                    <input type="checkbox" id="select-all-checkbox" onchange="toggleSelectAll()">
+                                </label>
+                            </th>
+                            <th class="sortable" data-sort="naam">
+                                Ouder
+                                <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 3V13M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </th>
+                            <th>Email</th>
+                            <th>Telefoon</th>
+                            <th>Status</th>
+                            <th class="sortable center" data-sort="kinderen">
+                                Kinderen
+                                <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 3V13M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </th>
+                            <th class="sortable center" data-sort="producten">
+                                Producten
+                                <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 3V13M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </th>
+                            <th style="text-align: center; width: 120px;">Acties</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data rows will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container" id="pagination-container">
+                <div class="pagination-info">
+                    <span id="pagination-text">1-10 van 1407</span>
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prev-page" disabled>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <span id="page-numbers">1 / 141</span>
+                    <button class="pagination-btn" id="next-page">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         VIEW 2: OUDER DETAIL
+         Lines: ~250-420
+         ============================================ -->
+    <div class="view-panel" id="view-detail">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a class="breadcrumb-link" onclick="showView('overzicht')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Ouders
+                </a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current" id="detail-breadcrumb-name">Van der Berg, J.</span>
+            </div>
+
+            <!-- Page Header with Contact Info -->
+            <div class="detail-header">
+                <div class="header-main">
+                    <h1 id="detail-ouder-naam">Van der Berg, J.</h1>
+                    <div class="header-meta">
+                        <div class="meta-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2.66667 2.66667H13.3333C14.0667 2.66667 14.6667 3.26667 14.6667 4V12C14.6667 12.7333 14.0667 13.3333 13.3333 13.3333H2.66667C1.93333 13.3333 1.33333 12.7333 1.33333 12V4C1.33333 3.26667 1.93333 2.66667 2.66667 2.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14.6667 4L8 8.66667L1.33333 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span id="detail-ouder-email">jan.vdberg@example.com</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14.6667 11.28V13.28C14.6674 13.4657 14.6294 13.6494 14.555 13.8195C14.4807 13.9897 14.3715 14.1424 14.2347 14.2679C14.0979 14.3934 13.9364 14.489 13.7605 14.5485C13.5847 14.6079 13.3983 14.63 13.2133 14.6133C11.1619 14.3904 9.19137 13.6894 7.46 12.5667C5.84926 11.5431 4.48359 10.1774 3.46 8.56666C2.33333 6.82745 1.63214 4.84731 1.41333 2.78666C1.39667 2.60231 1.41862 2.41649 1.4777 2.24107C1.53679 2.06564 1.63175 1.90444 1.75655 1.76773C1.88134 1.63102 2.03324 1.52169 2.20256 1.44693C2.37189 1.37216 2.55493 1.33364 2.74 1.33333H4.74C5.06353 1.33013 5.37721 1.4447 5.62248 1.65568C5.86775 1.86665 6.02804 2.15961 6.07333 2.48C6.15774 3.12004 6.31428 3.74848 6.54 4.35333C6.62974 4.59193 6.64915 4.85127 6.59591 5.10058C6.54266 5.34989 6.41904 5.57872 6.24 5.76L5.39333 6.60666C6.34238 8.27569 7.72431 9.65762 9.39333 10.6067L10.24 9.76C10.4213 9.58096 10.6501 9.45734 10.8994 9.40409C11.1487 9.35085 11.4081 9.37026 11.6467 9.46C12.2515 9.68572 12.88 9.84226 13.52 9.92666C13.8439 9.97234 14.1396 10.1355 14.3511 10.385C14.5625 10.6345 14.6748 10.953 14.6667 11.28Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span id="detail-ouder-telefoon">06-12345678</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Kinderen</div>
+                        <div class="stat-value" id="detail-stat-kinderen">2</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Actieve Producten</div>
+                        <div class="stat-value" id="detail-stat-producten">5</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Openstaand</div>
+                        <div class="stat-value highlight" id="detail-stat-openstaand">€650,00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinderen Section with Accordions -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Kinderen</h2>
+                </div>
+
+                <div class="kinderen-list" id="detail-kinderen-list">
+                    <!-- Accordions will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Sync Info -->
+            <div class="sync-info">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M13.6533 5.65333C13.0667 3.32 11.0667 1.66667 8.66667 1.66667C6.88 1.66667 5.32667 2.58667 4.42667 4M2.34667 10.3467C2.93333 12.68 4.93333 14.3333 7.33333 14.3333C9.12 14.3333 10.6733 13.4133 11.5733 12M1.33333 4L4.42667 4L4.42667 1M11.5733 15V12L14.6667 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Laatst gesynchroniseerd met Magister: <strong id="detail-sync-timestamp">9 okt 2025, 14:32</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         VIEW 3: PRODUCT DETAIL
+         Lines: ~420-end
+         ============================================ -->
+    <div class="view-panel" id="view-product">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb" id="product-breadcrumb">
+                <a class="breadcrumb-link" onclick="showView('overzicht')">Ouders</a>
+                <span class="breadcrumb-separator">›</span>
+                <a class="breadcrumb-link" onclick="showView('detail')" id="product-breadcrumb-ouder">Van der Berg, J.</a>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-current" id="product-breadcrumb-kind">Lisa van der Berg</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-current" id="product-breadcrumb-product">Werkweek Rome</span>
+            </div>
+
+            <!-- Product Header -->
+            <div class="product-header">
+                <div class="product-header-main">
+                    <h1 id="product-naam">Werkweek Rome</h1>
+                    <div class="product-header-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Kind:</span>
+                            <span id="product-kind-naam">Lisa van der Berg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-header-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Bedrag</div>
+                        <div class="stat-value" id="product-bedrag">€450,00</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Activatiedatum</div>
+                        <div class="stat-value" id="product-activatiedatum">15 mrt 2025</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Deadline</div>
+                        <div class="stat-value" id="product-deadline">1 apr 2025</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Status</div>
+                        <div class="stat-value" id="product-status-badge">
+                            <span class="status-badge betaald">
+                                <span class="status-dot"></span>
+                                Betaald
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Product Timeline</h2>
+                </div>
+
+                <!-- Sort Control -->
+                <div class="timeline-filter-control">
+                    <label for="timeline-sort-select" class="filter-label">
+                        Sorteer:
+                    </label>
+                    <select id="timeline-sort-select" class="filter-select">
+                        <option value="desc" selected>Nieuwste eerst</option>
+                        <option value="asc">Oudste eerst</option>
+                    </select>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="product-timeline-container" id="product-timeline-container">
+                    <!-- Timeline items inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="product-actions">
+                <button id="product-back-button" class="btn btn-secondary" onclick="showView('detail')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Terug naar Ouder
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature-specific JavaScript -->
+    <script src="ouders-modular.js"></script>
+
+    <!-- Simple Theme Switcher -->
+    <script>
+        (function() {
+            const themeLink = document.getElementById('theme-css');
+            const savedTheme = localStorage.getItem('geefmee-theme') || 'base';
+            const themes = {
+                'base': '',
+                'friendly': '../../shared/styles/themes/friendly/theme.css',
+                'corporate': '../../shared/styles/themes/corporate/theme.css'
+            };
+            if (savedTheme !== 'base' && themes[savedTheme]) {
+                themeLink.href = themes[savedTheme];
+            }
+            window.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'THEME_CHANGE') {
+                    const theme = event.data.theme;
+                    themeLink.href = themes[theme] || '';
+                    localStorage.setItem('geefmee-theme', theme);
+                }
+            });
+            if (window.parent !== window) {
+                window.parent.postMessage({ type: 'IFRAME_READY' }, '*');
+            }
+        })();
+    </script>
+</body>
+</html>
